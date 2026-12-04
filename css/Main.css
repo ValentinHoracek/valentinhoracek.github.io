@@ -7,11 +7,6 @@
     Variables
 */
 /*
-    This file is used to contain all abstract imports.
-    Files inside this folder can contain abstract settings,
-    variables or functions. They have no direct output.
-*/
-/*
     Mixins
 */
 /*
@@ -19,9 +14,6 @@
 */
 /*
     Media mixins
-*/
-/*
-    Mixins
 */
 /*
     This file is udes to contain all third party tools and imports.
@@ -103,6 +95,14 @@ body {
   -webkit-animation: bugfix infinite 1s;
 }
 @keyframes bugfix {
+  from {
+    padding: 0;
+  }
+  to {
+    padding: 0;
+  }
+}
+@-webkit-keyframes bugfix {
   from {
     padding: 0;
   }
@@ -253,7 +253,7 @@ h2 {
     Home
 */
 body.home {
-  background: linear-gradient(180deg, rgb(48.775862069, 12.724137931, 12.724137931) 0%, #451212 100%);
+  background: linear-gradient(180deg, rgb(19.1277890467%, 4.9898580122%, 4.9898580122%) 0%, #451212 100%);
   color: #FFF;
   font-family: "Hack", "IBM Plex Mono", monospace;
   height: 100vh;
@@ -322,7 +322,7 @@ body.home main {
 }
 
 .home-panel--systems {
-  background: linear-gradient(180deg, rgb(48.775862069, 12.724137931, 12.724137931) 0%, #451212 100%);
+  background: linear-gradient(180deg, rgb(19.1277890467%, 4.9898580122%, 4.9898580122%) 0%, #451212 100%);
   color: #fff5f5;
   width: 100%;
   left: 0;
@@ -394,7 +394,7 @@ body.home main {
   text-transform: uppercase;
   font-weight: 800;
   text-align: center;
-  background: linear-gradient(180deg, rgba(40.8272727273, 9.0727272727, 9.0727272727, 0.97) 0%, rgba(15.7909090909, 3.5090909091, 3.5090909091, 0.97) 100%);
+  background: linear-gradient(180deg, rgba(16.0106951872%, 3.5579322638%, 3.5579322638%, 0.97) 0%, rgba(6.192513369%, 1.376114082%, 1.376114082%, 0.97) 100%);
   backdrop-filter: blur(5px);
   padding: clamp(0.85rem, 1.5vw, 1.25rem) clamp(1rem, 2vw, 1.75rem);
   box-shadow: 0 0.6rem 2rem rgba(69, 18, 18, 0.25);
@@ -491,12 +491,142 @@ body.home main {
   }
 }
 /*
+    Desktop and tablet layout (above MediaSmall).
+    The name box is part of the normal flow: grid row 1 holds the box,
+    row 2 holds the panel text. Both panels span both rows as diagonal
+    backgrounds and share the rows through subgrid, so the text always
+    starts below the box and cannot slide under it on short screens.
+    When the content is taller than the screen, the page scrolls.
+    Mobile (MediaSmall) keeps the original layout above.
+*/
+@media screen and (min-width: 769px) {
+  body.home {
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  body.home main {
+    height: auto;
+  }
+  .home-split {
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: auto 1fr;
+    height: auto;
+    min-height: 100vh;
+  }
+  .home-panel {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    height: auto;
+    grid-column: 1;
+    grid-row: 1/-1;
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: subgrid;
+    padding-top: 0;
+  }
+  .home-panel__inner {
+    grid-row: 2;
+    align-self: center;
+  }
+  .home-anchor {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    align-self: start;
+    margin-top: clamp(1.5rem, 10vw, 10rem);
+    margin-bottom: clamp(1rem, 2vw, 2rem);
+  }
+}
+@media screen and (min-width: 769px) and (max-width: 1170px) {
+  .home-anchor {
+    margin-top: clamp(1rem, 5vw, 4rem);
+  }
+}
+/*
+    Target positions (one per line) and the ABOUT ME button.
+    The button height is tied to the box font size, not to its own,
+    so the bigger bold hover text never changes the box size.
+*/
+.home-panel__role {
+  display: block;
+  font-size: clamp(1.1rem, 2.4vw, 2.4rem);
+  line-height: 1.25;
+}
+
+.home-panel__role + .home-panel__role {
+  margin-top: 0.35em;
+}
+
+.home-anchor__about {
+  display: block;
+  margin-top: 0.75rem;
+  height: calc(clamp(1.8rem, 3.6vw, 3.2rem) * 0.95);
+  line-height: calc(clamp(1.8rem, 3.6vw, 3.2rem) * 0.95 - 3px);
+  border: 1.5px solid #fff5f5;
+  background: #451212;
+  color: #fff5f5;
+  font-size: 0.38em;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  transition: transform 0.2s ease-out;
+  transition-property: font-size, font-weight;
+}
+
+.home-anchor__about:hover,
+.home-anchor__about:focus-visible {
+  font-size: 0.42em;
+  font-weight: 700;
+}
+
+/*
+    Mobile: the name box is in the normal flow between the two panels.
+    It still sits on their border, but it can no longer cover their text.
+*/
+@media screen and (max-width: 768px) {
+  .home-split {
+    background: #fff5f5;
+  }
+  .home-panel--systems {
+    order: 1;
+    padding-bottom: 4rem;
+  }
+  .home-anchor {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    order: 2;
+    margin: -3.5rem auto -1.5rem;
+  }
+  .home-panel--performance {
+    order: 3;
+  }
+  .home-anchor__about {
+    height: calc(clamp(1.8rem, 3.6vw, 3.2rem) * 0.62 * 1.6);
+    line-height: calc(clamp(1.8rem, 3.6vw, 3.2rem) * 0.62 * 1.6 - 3px);
+    font-size: 0.6em;
+  }
+  .home-anchor__about:hover,
+  .home-anchor__about:focus-visible {
+    font-size: 0.66em;
+  }
+}
+/*
     Blog
 */
 body.blog {
   min-height: 100vh;
   background-color: #451212;
-  background-image: radial-gradient(circle at 12% 8%, rgba(90, 24, 24, 0.2), transparent 32%), linear-gradient(180deg, rgb(48.775862069, 12.724137931, 12.724137931) 0%, #451212 58%, #451212 100%);
+  background-image: radial-gradient(circle at 12% 8%, rgba(90, 24, 24, 0.2), transparent 32%), linear-gradient(180deg, rgb(19.1277890467%, 4.9898580122%, 4.9898580122%) 0%, #451212 58%, #451212 100%);
   background-repeat: no-repeat;
   color: #fff5f5;
   font-family: "Hack", "IBM Plex Mono", monospace;
@@ -603,9 +733,7 @@ body.blog a:hover {
 }
 
 .theme-toggle {
-  -webkit-appearance: none;
-     -moz-appearance: none;
-          appearance: none;
+  appearance: none;
   border: 0;
   background: transparent;
   color: #451212;
@@ -732,7 +860,7 @@ body.blog a:hover {
 
 .panel {
   padding: 1rem;
-  background: linear-gradient(180deg, rgba(40.8272727273, 9.0727272727, 9.0727272727, 0.97) 0%, rgba(15.7909090909, 3.5090909091, 3.5090909091, 0.97) 100%);
+  background: linear-gradient(180deg, rgba(16.0106951872%, 3.5579322638%, 3.5579322638%, 0.97) 0%, rgba(6.192513369%, 1.376114082%, 1.376114082%, 0.97) 100%);
   color: #fff5f5;
   clip-path: polygon(0 0, calc(100% - 1.75rem) 0, 100% 1.75rem, 100% 100%, 0 100%);
   box-shadow: 0 1.4rem 3.2rem rgba(69, 18, 18, 0.12);
@@ -780,7 +908,7 @@ body.blog a:hover {
 .navigation-panel__home-link.is-active,
 .navigation-tree a.is-active {
   background: transparent;
-  color: rgb(130.2631578947, 34.7368421053, 34.7368421053);
+  color: rgb(51.0835913313%, 13.6222910217%, 13.6222910217%);
   transform: none;
 }
 
@@ -1050,7 +1178,7 @@ body.blog .post-preview__read:focus-visible {
 .post-body blockquote {
   padding: 1rem;
   background: rgba(255, 245, 245, 0.55);
-  color: rgb(46.9333333333, 10.6666666667, 10.6666666667);
+  color: rgb(18.4052287582%, 4.1830065359%, 4.1830065359%);
 }
 
 .post-body code,
@@ -1113,19 +1241,19 @@ body.blog.blog--dark .header {
 }
 
 body.blog.blog--dark .panel {
-  background: linear-gradient(180deg, rgba(40.8272727273, 9.0727272727, 9.0727272727, 0.97) 0%, rgba(15.7909090909, 3.5090909091, 3.5090909091, 0.97) 100%);
-  box-shadow: 0 1rem 2.1rem rgba(3.2727272727, 0.7272727273, 0.7272727273, 0.34);
+  background: linear-gradient(180deg, rgba(16.0106951872%, 3.5579322638%, 3.5579322638%, 0.97) 0%, rgba(6.192513369%, 1.376114082%, 1.376114082%, 0.97) 100%);
+  box-shadow: 0 1rem 2.1rem rgba(1.2834224599%, 0.2852049911%, 0.2852049911%, 0.34);
 }
 @media (prefers-color-scheme: dark) {
   body.blog:not(:has(#theme-toggle:checked)) .panel {
-    background: linear-gradient(180deg, rgba(40.8272727273, 9.0727272727, 9.0727272727, 0.97) 0%, rgba(15.7909090909, 3.5090909091, 3.5090909091, 0.97) 100%);
-    box-shadow: 0 1rem 2.1rem rgba(3.2727272727, 0.7272727273, 0.7272727273, 0.34);
+    background: linear-gradient(180deg, rgba(16.0106951872%, 3.5579322638%, 3.5579322638%, 0.97) 0%, rgba(6.192513369%, 1.376114082%, 1.376114082%, 0.97) 100%);
+    box-shadow: 0 1rem 2.1rem rgba(1.2834224599%, 0.2852049911%, 0.2852049911%, 0.34);
   }
 }
 @media (prefers-color-scheme: light), (prefers-color-scheme: no-preference) {
   body.blog:has(#theme-toggle:checked) .panel {
-    background: linear-gradient(180deg, rgba(40.8272727273, 9.0727272727, 9.0727272727, 0.97) 0%, rgba(15.7909090909, 3.5090909091, 3.5090909091, 0.97) 100%);
-    box-shadow: 0 1rem 2.1rem rgba(3.2727272727, 0.7272727273, 0.7272727273, 0.34);
+    background: linear-gradient(180deg, rgba(16.0106951872%, 3.5579322638%, 3.5579322638%, 0.97) 0%, rgba(6.192513369%, 1.376114082%, 1.376114082%, 0.97) 100%);
+    box-shadow: 0 1rem 2.1rem rgba(1.2834224599%, 0.2852049911%, 0.2852049911%, 0.34);
   }
 }
 
@@ -1560,5 +1688,228 @@ body.blog.blog--dark .post-body h3 {
   .blog-footer {
     margin-top: 1rem;
     margin-bottom: 1.5rem;
+  }
+}
+/*
+    About
+    Static About me page: top bar, sticky side menu, content sections.
+    No JavaScript: the clicked section is highlighted with :target.
+*/
+body.about {
+  background: #fff5f5;
+  color: #451212;
+  font-family: "Hack", "IBM Plex Mono", monospace;
+  line-height: 1.6;
+}
+
+.about-top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
+  background: linear-gradient(180deg, rgba(16.0106951872%, 3.5579322638%, 3.5579322638%, 0.97) 0%, rgba(6.192513369%, 1.376114082%, 1.376114082%, 0.97) 100%);
+  color: #fff5f5;
+  box-shadow: 0 0.4rem 1.2rem rgba(69, 18, 18, 0.25);
+}
+
+.about-top a {
+  color: #fff5f5;
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-top__left {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.about-top__name {
+  font-weight: 800;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+}
+
+.about-top__icons {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+}
+
+.about-top__home,
+.about-top__icons a {
+  display: inline-flex;
+  align-items: center;
+  font-size: calc(clamp(1.8rem, 3.6vw, 3.2rem) * 0.6);
+  line-height: 1;
+  color: #fff5f5;
+  transition: transform 0.2s ease-out;
+}
+
+.about-top__home svg,
+.about-top__icons svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  display: block;
+}
+
+.about-top__home:hover,
+.about-top__home:focus-visible,
+.about-top__icons a:hover,
+.about-top__icons a:focus-visible {
+  transform: translateY(-2px);
+  color: #5a1818;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: clamp(12rem, 20vw, 18rem) minmax(0, 1fr);
+  min-height: calc(100vh - 3.5rem);
+}
+
+.about-nav {
+  position: sticky;
+  top: 3.5rem;
+  align-self: start;
+  height: calc(100vh - 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  background: linear-gradient(180deg, rgb(19.1277890467%, 4.9898580122%, 4.9898580122%) 0%, #451212 100%);
+}
+
+.about-nav a {
+  display: block;
+  padding: 0.35rem 0.75rem;
+  border-left: 2px solid transparent;
+  color: #fff5f5;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: transform 0.2s ease-out;
+  transition-property: transform, font-weight, border-color;
+  transform-origin: left center;
+}
+
+.about-nav a:hover,
+.about-nav a:focus-visible {
+  font-weight: 700;
+  transform: scale(1.08);
+  border-left-color: #fff5f5;
+}
+
+.about-content {
+  max-width: 80rem;
+  padding: 1.5rem clamp(1.25rem, 4vw, 3.5rem) 4rem;
+}
+
+.about-content section {
+  scroll-margin-top: calc(3.5rem + 1rem);
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(69, 18, 18, 0.15);
+}
+
+.about-content h2 {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid transparent;
+}
+
+.about-content section:target h2 {
+  border-left-color: #451212;
+}
+
+.about-content p,
+.about-content li {
+  text-align: justify;
+}
+
+.about-content .about-item__date,
+.about-content .about-item__tags {
+  text-align: left;
+}
+
+.about-item + .about-item {
+  margin-top: 1.5rem;
+}
+
+.about-item h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.about-item h3 span {
+  display: block;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.about-item__date {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-bottom: 0.5rem;
+}
+
+.about-item ul,
+.about-list {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.about-item li::before,
+.about-list li::before {
+  content: "* ";
+  color: #5a1818;
+}
+
+.about-item b,
+.about-list b,
+.about-skills dt {
+  font-weight: 700;
+}
+
+.about-item__tags {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.about-list span {
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.about-skills {
+  display: grid;
+  grid-template-columns: minmax(10rem, max-content) 1fr;
+  gap: 0.5rem 1.5rem;
+}
+
+@media screen and (max-width: 768px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-nav {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0.75rem;
+  }
+  .about-skills {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+  .about-skills dd {
+    margin-bottom: 0.5rem;
   }
 }

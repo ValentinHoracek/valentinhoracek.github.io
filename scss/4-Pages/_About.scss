@@ -1,0 +1,237 @@
+/*
+    About
+    Static About me page: top bar, sticky side menu, content sections.
+    No JavaScript: the clicked section is highlighted with :target.
+*/
+
+@use "../0-Utils/0-Utils" as *;
+
+$_about-top-height: 3.5rem;
+$_about-nav-width: clamp(12rem, 20vw, 18rem);
+
+body.about {
+    background: $text-color;
+    color: $primary-color;
+    font-family: $font-family-base;
+    line-height: 1.6;
+}
+
+// Top bar
+.about-top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: $_about-top-height;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(1rem, 3vw, 2.5rem);
+    background: $panel-gradient;
+    color: $text-color;
+    box-shadow: 0 0.4rem 1.2rem rgba($primary-color, 0.25);
+}
+
+.about-top a {
+    color: $text-color;
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.about-top__left {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.about-top__name {
+    font-weight: 800;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+}
+
+.about-top__icons {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.9rem, 2vw, 1.5rem);
+}
+
+.about-top__home,
+.about-top__icons a {
+    display: inline-flex;
+    align-items: center;
+    font-size: calc(#{$icon-size} * 0.6);
+    line-height: 1;
+    color: $text-color;
+    @include EaseOutTransformFast;
+}
+
+.about-top__home svg,
+.about-top__icons svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    display: block;
+}
+
+.about-top__home:hover,
+.about-top__home:focus-visible,
+.about-top__icons a:hover,
+.about-top__icons a:focus-visible {
+    transform: translateY(-2px);
+    color: $tertiary-color;
+}
+
+// Layout: side menu + content
+.about-layout {
+    display: grid;
+    grid-template-columns: $_about-nav-width minmax(0, 1fr);
+    min-height: calc(100vh - #{$_about-top-height});
+}
+
+.about-nav {
+    position: sticky;
+    top: $_about-top-height;
+    align-self: start;
+    height: calc(100vh - #{$_about-top-height});
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+    padding: $space-lg $space-md;
+    background: $primary-gradient;
+}
+
+.about-nav a {
+    display: block;
+    padding: 0.35rem 0.75rem;
+    border-left: 2px solid transparent;
+    color: $text-color;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    @include EaseOutTransformFast;
+    transition-property: transform, font-weight, border-color;
+    transform-origin: left center;
+}
+
+.about-nav a:hover,
+.about-nav a:focus-visible {
+    font-weight: 700;
+    transform: scale(1.08);
+    border-left-color: $text-color;
+}
+
+// Content
+.about-content {
+    max-width: 80rem;
+    padding: $space-lg clamp(1.25rem, 4vw, 3.5rem) 4rem;
+}
+
+.about-content section {
+    scroll-margin-top: calc(#{$_about-top-height} + #{$space-md});
+    padding: $space-lg 0;
+    border-bottom: 1px solid rgba($primary-color, 0.15);
+}
+
+.about-content h2 {
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: $space-md;
+    padding-left: $space-sm;
+    border-left: 4px solid transparent;
+}
+
+// Clicked section from the menu is highlighted
+.about-content section:target h2 {
+    border-left-color: $primary-color;
+}
+
+.about-content p,
+.about-content li {
+    text-align: justify;
+}
+
+.about-content .about-item__date,
+.about-content .about-item__tags {
+    text-align: left;
+}
+
+.about-item + .about-item {
+    margin-top: $space-lg;
+}
+
+.about-item h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.about-item h3 span {
+    display: block;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.about-item__date {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-bottom: $space-xs;
+}
+
+.about-item ul,
+.about-list {
+    list-style: none;
+    display: grid;
+    gap: $space-xs;
+}
+
+.about-item li::before,
+.about-list li::before {
+    content: "* ";
+    color: $tertiary-color;
+}
+
+.about-item b,
+.about-list b,
+.about-skills dt {
+    font-weight: 700;
+}
+
+.about-item__tags {
+    margin-top: $space-xs;
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+.about-list span {
+    opacity: 0.7;
+    white-space: nowrap;
+}
+
+.about-skills {
+    display: grid;
+    grid-template-columns: minmax(10rem, max-content) 1fr;
+    gap: $space-xs $space-lg;
+}
+
+// Mobile: one column, menu above the content, not sticky
+@include MediaSmall {
+    .about-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-nav {
+        position: static;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: $space-sm;
+    }
+
+    .about-skills {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.15rem;
+    }
+
+    .about-skills dd {
+        margin-bottom: $space-xs;
+    }
+}

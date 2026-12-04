@@ -252,3 +252,146 @@ body.home main {
         top: clamp(1rem, 5vw, 4rem);
     }
 }
+
+/*
+    Desktop and tablet layout (above MediaSmall).
+    The name box is part of the normal flow: grid row 1 holds the box,
+    row 2 holds the panel text. Both panels span both rows as diagonal
+    backgrounds and share the rows through subgrid, so the text always
+    starts below the box and cannot slide under it on short screens.
+    When the content is taller than the screen, the page scrolls.
+    Mobile (MediaSmall) keeps the original layout above.
+*/
+@media screen and (min-width: 769px) {
+    body.home {
+        height: auto;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    body.home main {
+        height: auto;
+    }
+
+    .home-split {
+        display: grid;
+        grid-template-columns: 100%;
+        grid-template-rows: auto 1fr;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .home-panel {
+        position: relative;
+        top: auto;
+        bottom: auto;
+        height: auto;
+        grid-column: 1;
+        grid-row: 1 / -1;
+        display: grid;
+        grid-template-columns: 100%;
+        grid-template-rows: subgrid;
+        padding-top: 0;
+    }
+
+    .home-panel__inner {
+        grid-row: 2;
+        align-self: center;
+    }
+
+    .home-anchor {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: center;
+        align-self: start;
+        margin-top: clamp(1.5rem, 10vw, 10rem);
+        margin-bottom: clamp(1rem, 2vw, 2rem);
+    }
+}
+
+@include MediaMedium {
+    .home-anchor {
+        margin-top: clamp(1rem, 5vw, 4rem);
+    }
+}
+
+/*
+    Target positions (one per line) and the ABOUT ME button.
+    The button height is tied to the box font size, not to its own,
+    so the bigger bold hover text never changes the box size.
+*/
+.home-panel__role {
+    display: block;
+    font-size: clamp(1.1rem, 2.4vw, 2.4rem);
+    line-height: 1.25;
+}
+
+.home-panel__role + .home-panel__role {
+    margin-top: 0.35em;
+}
+
+.home-anchor__about {
+    display: block;
+    margin-top: $space-sm;
+    height: calc(#{$icon-size} * 0.95);
+    line-height: calc(#{$icon-size} * 0.95 - 3px);
+    border: 1.5px solid $text-color;
+    background: $primary-color;
+    color: $text-color;
+    font-size: 0.38em;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-decoration: none;
+    @include EaseOutTransformFast;
+    transition-property: font-size, font-weight;
+}
+
+.home-anchor__about:hover,
+.home-anchor__about:focus-visible {
+    font-size: 0.42em;
+    font-weight: 700;
+}
+
+/*
+    Mobile: the name box is in the normal flow between the two panels.
+    It still sits on their border, but it can no longer cover their text.
+*/
+@include MediaSmall {
+    .home-split {
+        background: $text-color;
+    }
+
+    .home-panel--systems {
+        order: 1;
+        padding-bottom: 4rem;
+    }
+
+    .home-anchor {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        order: 2;
+        margin: -3.5rem auto -1.5rem;
+    }
+
+    .home-panel--performance {
+        order: 3;
+    }
+
+    .home-anchor__about {
+        height: calc(#{$icon-size} * 0.62 * 1.6);
+        line-height: calc(#{$icon-size} * 0.62 * 1.6 - 3px);
+        font-size: 0.6em;
+    }
+
+    .home-anchor__about:hover,
+    .home-anchor__about:focus-visible {
+        font-size: 0.66em;
+    }
+}
