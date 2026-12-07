@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  HUGO_VERSION: '0.125.7'
+  HUGO_VERSION: '0.171.2'
   SASS_VERSION: '1.108.2'
   HTML_VALIDATE_VERSION: '9.7.2'
   PA11Y_CI_VERSION: '4.1.1'

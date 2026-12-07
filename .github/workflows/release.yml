@@ -25,7 +25,7 @@ permissions:
   contents: read
 
 env:
-  HUGO_VERSION: '0.125.7'
+  HUGO_VERSION: '0.171.2'
   SASS_VERSION: '1.108.2'
 
 jobs:
