@@ -1,0 +1,4 @@
+# robots.txt for valentinhoracek.com
+# Public portfolio: all crawlers may index all pages.
+User-agent: *
+Allow: /
