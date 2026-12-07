@@ -19,6 +19,10 @@ from pathlib import Path
 REQUIRED_FILES = [
     "index.html",
     "about.html",
+    "404.html",
+    "sitemap.xml",
+    "assets/img/og-image.png",
+    "assets/img/headshot.jpg",
     "blog/index.html",
     "css/Main.min.css",
     "favicon.ico",

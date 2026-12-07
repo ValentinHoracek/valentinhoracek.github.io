@@ -235,3 +235,167 @@ body.about {
         margin-bottom: $space-xs;
     }
 }
+
+// Summary with photo
+.about-summary {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: $space-lg;
+    align-items: start;
+}
+
+.about-summary__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1.5px solid $primary-color;
+    box-shadow: 0 0.6rem 1.4rem rgba($primary-color, 0.25);
+}
+
+@include MediaSmall {
+    .about-summary {
+        grid-template-columns: minmax(0, 1fr);
+        gap: $space-md;
+    }
+
+    .about-summary__photo {
+        width: 8rem;
+    }
+}
+
+// 404 page (uses the About top bar)
+.not-found {
+    min-height: calc(100vh - #{$_about-top-height});
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $space-sm;
+    padding: $space-lg;
+    text-align: center;
+}
+
+.not-found__code {
+    font-size: clamp(4rem, 14vw, 9rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.08em;
+}
+
+.not-found__title {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    margin-bottom: $space-xs;
+}
+
+.not-found__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-md;
+    margin-top: $space-md;
+}
+
+.not-found__links a {
+    display: inline-block;
+    min-width: 8rem;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid $primary-color;
+    background: $primary-color;
+    color: $text-color;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    @include EaseOutTransformFast;
+    transition-property: font-weight, transform;
+}
+
+.not-found__links a:hover,
+.not-found__links a:focus-visible {
+    font-weight: 700;
+    transform: scale(1.06);
+}
+
+// Print / Save as PDF: plain CV-like page, no menus, no dark backgrounds
+@media print {
+    @page {
+        margin: 15mm;
+    }
+
+    body.about {
+        background: #fff;
+        color: #000;
+        line-height: 1.45;
+    }
+
+    .about-top {
+        position: static;
+        height: auto;
+        padding: 0 0 $space-sm;
+        background: none;
+        box-shadow: none;
+        border-bottom: 1.5px solid #000;
+    }
+
+    .about-top a {
+        color: #000;
+    }
+
+    .about-top__home,
+    .about-top__icons,
+    .about-nav {
+        display: none;
+    }
+
+    .about-top__name {
+        font-size: 1.6rem;
+    }
+
+    .about-layout {
+        display: block;
+        min-height: 0;
+    }
+
+    .about-content {
+        max-width: none;
+        padding: 0;
+    }
+
+    .about-content section {
+        padding: $space-md 0;
+        border-bottom: 1px solid #999;
+    }
+
+    .about-content h2 {
+        padding-left: 0;
+        border-left: 0;
+        font-size: 1.3rem;
+    }
+
+    .about-content p,
+    .about-content li {
+        text-align: left;
+    }
+
+    .about-summary {
+        grid-template-columns: 6rem minmax(0, 1fr);
+    }
+
+    .about-summary__photo {
+        box-shadow: none;
+        border-color: #000;
+    }
+
+    .about-item,
+    .about-skills dt,
+    .about-skills dd {
+        break-inside: avoid;
+    }
+
+    .about-item h3 span,
+    .about-item__date,
+    .about-item__tags,
+    .about-list span {
+        opacity: 1;
+        color: #333;
+    }
+}

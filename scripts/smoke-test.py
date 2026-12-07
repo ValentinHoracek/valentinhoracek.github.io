@@ -32,6 +32,8 @@ PATHS = [
     "/about.html",
     "/blog/",
     "/robots.txt",
+    "/sitemap.xml",
+    "/assets/img/og-image.png",
     "/.well-known/security.txt",
     "/favicon.ico",
     "/css/Main.min.css",
@@ -116,6 +118,19 @@ def check_pages(result):
             result.ok(f"{path} -> 200")
         else:
             result.error(f"{path}: expected 200, got {status}")
+
+
+def check_not_found(result):
+    print("404 page:")
+    try:
+        status, _, body = request("/this-page-does-not-exist")
+    except OSError as error:
+        result.error(f"404 check: request failed ({error})")
+        return
+    if status == 404 and b"Page not found" in body:
+        result.ok("missing page -> 404 with the site's own 404 page")
+    else:
+        result.error(f"missing page: expected 404 with the site's 404 page, got {status}")
 
 
 def check_redirects(result, max_hops=3):
@@ -225,6 +240,7 @@ def main():
 
     result = Result()
     check_pages(result)
+    check_not_found(result)
     check_redirects(result)
     check_headers(result)
     check_certificate(result)

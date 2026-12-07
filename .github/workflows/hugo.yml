@@ -72,6 +72,8 @@ jobs:
         run: |
           cp index.html dist/index.html
           cp about.html dist/about.html
+          cp 404.html dist/404.html
+          cp sitemap.xml dist/sitemap.xml
           cp robots.txt dist/robots.txt
           cp favicon.ico dist/favicon.ico
           cp -R .well-known dist/.well-known
