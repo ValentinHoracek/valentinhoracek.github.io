@@ -30,11 +30,17 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  HUGO_VERSION: '0.125.7'
+  # renovate: datasource=github-releases depName=gohugoio/hugo extractVersion=^v(?<version>.+)$
+  HUGO_VERSION: '0.171.2'
+  # renovate: datasource=npm depName=sass
   SASS_VERSION: '1.108.2'
+  # renovate: datasource=npm depName=html-validate
   HTML_VALIDATE_VERSION: '9.7.2'
+  # renovate: datasource=npm depName=pa11y-ci
   PA11Y_CI_VERSION: '4.1.1'
+  # renovate: datasource=docker depName=rhysd/actionlint
   ACTIONLINT_VERSION: '1.7.12'
+  # renovate: datasource=npm depName=@lhci/cli
   LHCI_VERSION: '0.16.1'
 
 jobs:

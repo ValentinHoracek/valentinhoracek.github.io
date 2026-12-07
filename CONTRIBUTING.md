@@ -67,3 +67,7 @@ The workflow [release.yml](.github/workflows/release.yml) then attaches the sign
 - **Major** (`2.0.0`): the site is redesigned or URLs are removed or moved.
 - **Minor** (`1.1.0`): a new page, section or feature.
 - **Patch** (`1.0.1`): fixes and small changes.
+
+Blog posts and text changes are content, not code: they are deployed with a normal pull request,
+without a CHANGELOG entry or a release. If the same pull request also changes code (for example
+a new style for blog posts), that code change gets its entry and version as usual.

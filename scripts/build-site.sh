@@ -3,6 +3,7 @@
 # Needs: hugo (extended), node/npx. Run from the repository root: bash scripts/build-site.sh
 set -euo pipefail
 
+# renovate: datasource=npm depName=sass
 SASS_VERSION="${SASS_VERSION:-1.108.2}"
 
 rm -rf dist

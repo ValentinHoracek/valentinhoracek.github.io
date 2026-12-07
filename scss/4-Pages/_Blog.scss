@@ -6,7 +6,7 @@
 @use "../0-Utils/0-Utils" as *;
 
 // Blog-specific dimensions
-$_header-height: 4.75rem;
+$_header-height: 3.5rem; // same as the About top bar (.about-top)
 $_sidebar-width: 18rem;
 $_blog-toc-width: 17rem;
 
@@ -69,104 +69,35 @@ body.blog a:hover {
     min-height: 100vh;
 }
 
-.header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
+// Top bar: the shared About top bar (.about-top in _About.scss), with the theme toggle on the right.
+body.blog .about-top a,
+body.blog .about-top a:visited {
+    color: $text-color;
+}
+
+// Own container for the toggle: the .about-top__icons svg rule would show both toggle icons.
+.blog-top__actions {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    min-height: $_header-height;
-    padding: 1rem 1.5rem;
-    background: $text-color;
-    backdrop-filter: blur(14px);
 }
 
-.header a {
-    color: $header-link-light;
-}
-
-.header a:hover {
-    color: $interactive-hover;
-}
-
-.header__left a,
-.header__left a:visited,
-.header__home,
-.header__home:visited {
-    color: $header-link-light;
-    @include EaseOutTransformFast;
-}
-
-.header__left a:hover,
-.header__left a:focus-visible,
-.header__home:hover,
-.header__home:focus-visible {
-    color: $interactive-hover;
-    transform: translateY(-2px);
-}
-
-.header__home:hover svg,
-.header__home:focus-visible svg {
-    fill: $interactive-hover;
-}
-
-.header__left {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    font-family: $font-family-ui;
-    font-size: 0.85rem;
-}
-
-.header__home {
-    display: inline-flex;
-    align-items: center;
-    font-size: calc(#{$icon-size} * 0.7);
-    line-height: 1;
-}
-
-.header__home svg {
-    fill: $header-link-light;
-}
-
-.header__brand {
-    display: inline-block;
-    color: $primary-color;
-    font-family: $font-family-ui;
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.header__tagline {
-    margin: 0.3rem 0 0;
-    color: $secondary-color;
-    font-size: 0.92rem;
-}
-
-.header__nav {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    font-family: $font-family-ui;
-    font-size: 0.85rem;
+body.blog .about-top a:hover,
+body.blog .about-top a:focus-visible {
+    color: $tertiary-color;
 }
 
 .theme-toggle {
     appearance: none;
     border: 0;
     background: transparent;
-    color: $header-link-light;
+    color: $text-color;
     width: auto;
     height: auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 0;
-    font-size: calc(#{$icon-size} * 0.7);
+    font-size: calc(#{$icon-size} * 0.6);
     cursor: pointer;
     line-height: 1;
     @include EaseOutTransformFast;
@@ -206,20 +137,13 @@ body.blog a:hover {
 }
 
 .theme-toggle:hover {
-    color: $interactive-hover;
+    color: $tertiary-color;
     transform: translateY(-2px);
 }
 
-.header__home svg {
-    width: 1.2em;
-    height: 1.2em;
-    fill: currentColor;
-    display: block;
-}
-
 .theme-toggle__icon {
-    width: 1.2em;
-    height: 1.2em;
+    width: 1em;
+    height: 1em;
     fill: currentColor;
 }
 
@@ -653,52 +577,10 @@ body.blog .post-preview__read:focus-visible {
     line-height: 1.6;
 }
 
-.header {
-    @include BlogDarkMode {
-        background: $title-text-color;
-    }
-}
-
 .panel {
     @include BlogDarkMode {
         background: $panel-gradient;
         box-shadow: 0 1rem 2.1rem $panel-dark-shadow;
-    }
-}
-
-.header a,
-.header__brand,
-.header__tagline {
-    @include BlogDarkMode {
-        color: $header-link-dark;
-    }
-}
-
-.header a:hover {
-    @include BlogDarkMode {
-        color: $interactive-hover;
-    }
-}
-
-.header__left a,
-.header__left a:visited,
-.header__home,
-.header__home:visited {
-    @include BlogDarkMode {
-        color: $header-link-dark;
-    }
-}
-
-.header__home svg {
-    @include BlogDarkMode {
-        fill: $header-link-dark;
-    }
-}
-
-.header__home:hover svg,
-.header__home:focus-visible svg {
-    @include BlogDarkMode {
-        fill: $interactive-hover;
     }
 }
 
@@ -711,18 +593,6 @@ body.blog .post-preview__read:focus-visible {
 .theme-toggle__icon--solid {
     @include BlogDarkMode {
         display: inline;
-    }
-}
-
-.theme-toggle {
-    @include BlogDarkMode {
-        color: $header-link-dark;
-    }
-}
-
-.theme-toggle:hover {
-    @include BlogDarkMode {
-        color: $interactive-hover;
     }
 }
 
@@ -793,7 +663,8 @@ body.blog .post-preview__read:focus-visible {
     }
 }
 
-.post-body code {
+// Inline code only: code blocks (pre > code) keep their own dark background.
+.post-body :not(pre) > code {
     @include BlogDarkMode {
         background: rgba($text-color, 0.14);
     }
@@ -818,20 +689,6 @@ body.blog .post-preview__read:focus-visible {
 }
 
 @include MediaMedium {
-    .header {
-        align-items: center;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: space-between;
-        gap: 0.9rem;
-        padding: 0.85rem 1rem;
-    }
-
-    .header__left,
-    .header__nav {
-        flex-wrap: nowrap;
-    }
-
     .blog-layout {
         grid-template-columns: minmax(14rem, 16rem) minmax(0, 1fr);
     }
@@ -842,32 +699,6 @@ body.blog .post-preview__read:focus-visible {
 }
 
 @include MediaSmall {
-    .header {
-        align-items: center;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: space-between;
-        gap: 0.65rem;
-        padding: 0.75rem 0.9rem;
-    }
-
-    .header__left {
-        gap: 0.7rem;
-        font-size: 0.8rem;
-    }
-
-    .header__nav {
-        font-size: 0.8rem;
-    }
-
-    .header__home {
-        font-size: calc(#{$icon-size} * 0.58);
-    }
-
-    .theme-toggle {
-        font-size: calc(#{$icon-size} * 0.58);
-    }
-
     .blog-layout {
         grid-template-columns: 1fr;
     }

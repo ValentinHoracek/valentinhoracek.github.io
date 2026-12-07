@@ -1,5 +1,5 @@
 baseURL = "https://example.com/blog/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Valentin Horacek | Technical Journal"
 relativeURLs = false
 canonifyURLs = false
@@ -12,6 +12,11 @@ canonifyURLs = false
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+  [markup.highlight]
+    # CSS classes instead of inline styles: the CSP allows styles only from the stylesheet
+    # (colours in scss/4-Pages/_BlogCode.scss).
+    noClasses = false
+    guessSyntax = false
   [markup.tableOfContents]
     startLevel = 2
     endLevel = 3
