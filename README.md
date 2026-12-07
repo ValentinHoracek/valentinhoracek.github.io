@@ -128,7 +128,7 @@ The pipeline has three jobs: **build → checks → deploy**. Every push and pul
 
 8. **Signed releases** - every GitHub Release gets `site-X.Y.Z.tar.gz` with signed build provenance (`.sigstore.json`, `.intoto.jsonl`) from [release.yml](.github/workflows/release.yml). The site is built by the same [scripts/build-site.sh](scripts/build-site.sh) as the deploy. Verify: `gh attestation verify site-1.0.0.tar.gz --repo ValentinHoracek/valentinhoracek.github.io`.
 
-Pipeline hardening: actions pinned to commit SHAs and updated by Dependabot ([.github/dependabot.yml](.github/dependabot.yml)), read-only token except `pages: write` for the deploy job, no persisted checkout credentials, job timeouts, and actionlint on the workflow files.
+Pipeline hardening: actions pinned to commit SHAs and updated by Dependabot ([.github/dependabot.yml](.github/dependabot.yml)), build and check tools (Hugo, Sass, html-validate, pa11y-ci, Lighthouse CI, actionlint) pinned to exact versions and updated by Renovate ([renovate.json](renovate.json), only releases older than 3 days), read-only token except `pages: write` for the deploy job, no persisted checkout credentials, job timeouts, and actionlint on the workflow files.
 
 Published paths:
 

@@ -5,6 +5,22 @@ The format follows [Common Changelog](https://common-changelog.org/), which is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-07
+
+### Changed
+
+- Use the About top bar on the blog, with the name and the light/dark toggle ([#19](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/19))
+- Bump Hugo from 0.125.7 to 0.171.2 and replace the deprecated `languageCode` with `locale` ([#19](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/19))
+
+### Added
+
+- Highlight code in blog posts with CSS classes that work with the Content Security Policy ([#19](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/19))
+- Update the pinned build and check tools with Renovate, 3 days after their release ([#19](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/19))
+
+### Fixed
+
+- Keep code blocks dark in the blog dark mode instead of highlighting each line ([#19](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/19))
+
 ## [1.2.1] - 2026-12-07
 
 ### Added
@@ -57,6 +73,7 @@ _Initial release._
 - Require TLS 1.2 or newer in the smoke test ([#13](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/13))
 - Remove prohibited `aria-label` from the blog theme toggle ([#14](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/14))
 
+[1.3.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.3.0
 [1.2.1]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.2.1
 [1.2.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.2.0
 [1.1.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.1.0

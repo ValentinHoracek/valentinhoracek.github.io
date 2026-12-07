@@ -25,7 +25,9 @@ permissions:
   contents: read
 
 env:
+  # renovate: datasource=github-releases depName=gohugoio/hugo extractVersion=^v(?<version>.+)$
   HUGO_VERSION: '0.171.2'
+  # renovate: datasource=npm depName=sass
   SASS_VERSION: '1.108.2'
 
 jobs:
