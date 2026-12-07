@@ -2,10 +2,29 @@
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ValentinHoracek/valentinhoracek.github.io/badge)](https://scorecard.dev/viewer/?uri=github.com/ValentinHoracek/valentinhoracek.github.io)
 
-This repository contains:
+Source code of https://valentinhoracek.com, the personal website of Valentin Horacek:
+professional profile (Tech and Consulting), About page with experience and skills, and a blog.
+It is a static site (HTML, SCSS, Hugo for the blog) with no JavaScript, built, checked and
+deployed by GitHub Actions, and served by GitHub Pages behind Cloudflare.
 
-1. A root landing page focused on Systems and Performance.
-2. A Hugo blog published under `/blog`.
+## Pages (URL interface)
+
+| URL | Content |
+|---|---|
+| `/` | landing page |
+| `/about.html` | experience, projects, education, certifications, skills |
+| `/blog/` | blog |
+| `/404.html` | page for unknown addresses |
+| `/sitemap.xml`, `/robots.txt` | for search engines and crawlers |
+| `/.well-known/security.txt` | security contact (RFC 9116) |
+
+## Get it, report a bug, contribute
+
+- Get the code: `git clone https://github.com/ValentinHoracek/valentinhoracek.github.io.git`
+- Bugs and ideas: [GitHub Issues](https://github.com/ValentinHoracek/valentinhoracek.github.io/issues)
+- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Security problems: [SECURITY.md](SECURITY.md)
+- Changes: [CHANGELOG.md](CHANGELOG.md)
 
 ## Current Site Structure
 
