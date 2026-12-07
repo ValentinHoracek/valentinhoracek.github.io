@@ -18,3 +18,5 @@ Thumbs.db
 .superpowers/
 
 docs/
+lighthouse-reports/
+.lighthouseci/
