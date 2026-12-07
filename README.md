@@ -106,3 +106,13 @@ Published paths:
 
 1. Landing page at `/`
 2. Blog at `/blog/`
+
+## License
+
+The code (HTML templates, SCSS, workflows and scripts) is licensed under the [MIT License](LICENSE).
+
+The content is **not** covered by the MIT License: the texts of the pages and the blog, the CV,
+the photos (`assets/img/`) and the personal information on the site are © Valentin Horacek,
+all rights reserved. Do not reuse them without permission.
+Third-party fonts in `assets/fonts/` keep their own licenses: IBM Plex Mono under the SIL Open Font License
+(`assets/fonts/ibm-plex-mono/LICENSE.txt`), Hack under the MIT License with the Bitstream Vera license.
