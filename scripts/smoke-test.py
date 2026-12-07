@@ -18,6 +18,7 @@ Usage:
 
 import argparse
 import http.client
+import re
 import socket
 import ssl
 import sys
@@ -127,6 +128,26 @@ def check_pages(result):
             result.ok(f"{path} -> 200")
         else:
             result.error(f"{path}: expected 200, got {status}")
+
+
+def check_no_scripts(result):
+    """The site has no JavaScript (CSP blocks it). Catch scripts added on the way,
+    e.g. by Cloudflare features such as Email Address Obfuscation or Rocket Loader."""
+    print("No scripts on live pages:")
+    for path in ("/", "/about.html", "/contact.html", "/blog/"):
+        try:
+            status, _, body = request(f"{path}?smoke={int(time.time())}")
+        except OSError as error:
+            result.error(f"{path}: request failed ({error})")
+            continue
+        found = re.findall(rb"<script[^>]*>", body, re.IGNORECASE)
+        if b"/cdn-cgi/l/email-protection" in body:
+            found.append(b"Cloudflare email-protection link")
+        if status == 200 and not found:
+            result.ok(f"{path}: no scripts")
+        else:
+            shown = ", ".join(item.decode(errors="replace")[:80] for item in found[:3])
+            result.error(f"{path}: script injected into the live page ({shown}) - check Cloudflare features")
 
 
 def check_not_found(result):
@@ -250,6 +271,7 @@ def main():
     result = Result()
     check_pages(result)
     check_not_found(result)
+    check_no_scripts(result)
     check_redirects(result)
     check_headers(result)
     check_certificate(result)
