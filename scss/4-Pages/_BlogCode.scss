@@ -1,0 +1,100 @@
+/*
+    Blog code highlighting
+    Hugo (Chroma) writes CSS classes instead of inline styles (blog/hugo.toml:
+    markup.highlight.noClasses = false), because the Content-Security-Policy
+    allows styles only from this site's stylesheet (style-src 'self').
+    Code blocks are dark in both themes; every colour has at least 4.5:1 contrast
+    on the code background (WCAG AA).
+*/
+
+@use "../0-Utils/0-Utils" as *;
+
+$_code-text: $text-color;      // 16.9:1
+$_code-comment: #c4a3a3;       //  7.9:1
+$_code-keyword: #f0a5a5;       //  9.2:1 (same pink as the blog headings)
+$_code-string: #e9cda4;        // 11.8:1
+$_code-number: #f7b98b;        // 10.6:1
+$_code-function: #ffd9d9;      // 14.0:1
+$_code-type: #e8b4c8;          // 10.2:1
+$_code-deleted: #ff9e9e;       //  9.2:1
+$_code-inserted: #b9dcb0;      // 12.0:1
+$_code-line-number: #a88a8a;   //  5.8:1
+
+.post-body .highlight {
+    margin: $space-md 0;
+}
+
+.post-body .chroma {
+    color: $_code-text;
+    font-size: 0.9rem;
+    line-height: 1.55; // tighter than article text, so code reads as a block
+    scrollbar-color: rgba($text-color, 0.35) transparent; // dark scrollbar for long lines
+}
+
+// Keywords
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn,
+.chroma .kp, .chroma .kr, .chroma .ow {
+    color: $_code-keyword;
+    font-weight: 700;
+}
+
+// Types, classes, namespaces, attributes, tags
+.chroma .kt, .chroma .nc, .chroma .nn, .chroma .ne,
+.chroma .na, .chroma .nt, .chroma .nd {
+    color: $_code-type;
+}
+
+// Functions and built-ins
+.chroma .nf, .chroma .fm, .chroma .nb, .chroma .bp {
+    color: $_code-function;
+}
+
+// Strings
+.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl,
+.chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si,
+.chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss {
+    color: $_code-string;
+}
+
+// Numbers and constants
+.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi,
+.chroma .il, .chroma .mo, .chroma .no {
+    color: $_code-number;
+}
+
+// Comments and preprocessor
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1,
+.chroma .cs, .chroma .cp, .chroma .cpf {
+    color: $_code-comment;
+    font-style: italic;
+}
+
+// Diffs
+.chroma .gd {
+    color: $_code-deleted;
+}
+
+.chroma .gi {
+    color: $_code-inserted;
+}
+
+.chroma .ge {
+    font-style: italic;
+}
+
+.chroma .gs {
+    font-weight: 700;
+}
+
+// Line numbers (when a block uses linenos) and highlighted lines (hl_lines)
+.chroma .ln,
+.chroma .lnt {
+    margin-right: 0.8em;
+    color: $_code-line-number;
+    user-select: none;
+}
+
+.chroma .hl {
+    display: block;
+    background: rgba($text-color, 0.08);
+}

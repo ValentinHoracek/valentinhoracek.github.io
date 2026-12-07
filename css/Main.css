@@ -1410,16 +1410,16 @@ body.blog.blog--dark .post-body blockquote {
   }
 }
 
-body.blog.blog--dark .post-body code {
+body.blog.blog--dark .post-body :not(pre) > code {
   background: rgba(255, 245, 245, 0.14);
 }
 @media (prefers-color-scheme: dark) {
-  body.blog:not(:has(#theme-toggle:checked)) .post-body code {
+  body.blog:not(:has(#theme-toggle:checked)) .post-body :not(pre) > code {
     background: rgba(255, 245, 245, 0.14);
   }
 }
 @media (prefers-color-scheme: light), (prefers-color-scheme: no-preference) {
-  body.blog:has(#theme-toggle:checked) .post-body code {
+  body.blog:has(#theme-toggle:checked) .post-body :not(pre) > code {
     background: rgba(255, 245, 245, 0.14);
   }
 }
@@ -1497,6 +1497,85 @@ body.blog.blog--dark .post-body h3 {
     margin-bottom: 1.5rem;
   }
 }
+/*
+    Blog code highlighting
+    Hugo (Chroma) writes CSS classes instead of inline styles (blog/hugo.toml:
+    markup.highlight.noClasses = false), because the Content-Security-Policy
+    allows styles only from this site's stylesheet (style-src 'self').
+    Code blocks are dark in both themes; every colour has at least 4.5:1 contrast
+    on the code background (WCAG AA).
+*/
+.post-body .highlight {
+  margin: 1rem 0;
+}
+
+.post-body .chroma {
+  color: #fff5f5;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  scrollbar-color: rgba(255, 245, 245, 0.35) transparent;
+}
+
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn,
+.chroma .kp, .chroma .kr, .chroma .ow {
+  color: #f0a5a5;
+  font-weight: 700;
+}
+
+.chroma .kt, .chroma .nc, .chroma .nn, .chroma .ne,
+.chroma .na, .chroma .nt, .chroma .nd {
+  color: #e8b4c8;
+}
+
+.chroma .nf, .chroma .fm, .chroma .nb, .chroma .bp {
+  color: #ffd9d9;
+}
+
+.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl,
+.chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si,
+.chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss {
+  color: #e9cda4;
+}
+
+.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi,
+.chroma .il, .chroma .mo, .chroma .no {
+  color: #f7b98b;
+}
+
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1,
+.chroma .cs, .chroma .cp, .chroma .cpf {
+  color: #c4a3a3;
+  font-style: italic;
+}
+
+.chroma .gd {
+  color: #ff9e9e;
+}
+
+.chroma .gi {
+  color: #b9dcb0;
+}
+
+.chroma .ge {
+  font-style: italic;
+}
+
+.chroma .gs {
+  font-weight: 700;
+}
+
+.chroma .ln,
+.chroma .lnt {
+  margin-right: 0.8em;
+  color: #a88a8a;
+  user-select: none;
+}
+
+.chroma .hl {
+  display: block;
+  background: rgba(255, 245, 245, 0.08);
+}
+
 /*
     About
     Static About me page: top bar, sticky side menu, content sections.

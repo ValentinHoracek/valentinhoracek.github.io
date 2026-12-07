@@ -663,7 +663,8 @@ body.blog .post-preview__read:focus-visible {
     }
 }
 
-.post-body code {
+// Inline code only: code blocks (pre > code) keep their own dark background.
+.post-body :not(pre) > code {
     @include BlogDarkMode {
         background: rgba($text-color, 0.14);
     }
