@@ -84,7 +84,7 @@ Preview output directory:
 
 ## Deployment
 
-GitHub Pages deployment is defined in [/.github/workflows/hugo.yml](.github/workflows/hugo.yml):
+GitHub Pages deployment is defined in [/.github/workflows/site.yml](.github/workflows/site.yml):
 
 The pipeline has three jobs: **build → checks → deploy**. Every push and pull request is built and checked; only a push to `main` is deployed, and only when all checks pass.
 
@@ -99,6 +99,8 @@ The pipeline has three jobs: **build → checks → deploy**. Every push and pul
 4. **Smoke test** - [scripts/smoke-test.py](scripts/smoke-test.py) via [smoke-test.yml](.github/workflows/smoke-test.yml): after each deploy it checks the live site (pages, redirects, security headers, TLS certificate) and that the live pages match the build. It also runs every day at 06:17 UTC and can be run locally: `python3 scripts/smoke-test.py`.
 
 5. **OpenSSF Scorecard** - [scorecard.yml](.github/workflows/scorecard.yml) rates the repository security practices on every push to main and weekly; findings are in the Security tab, the score is in the badge above. Vulnerability reports: [SECURITY.md](SECURITY.md).
+
+6. **Build provenance** - before the deploy, every file of the site gets a signed record of the workflow and commit that built it (`actions/attest-build-provenance`, visible under Attestations). Verify a live file: `gh attestation verify index.html --repo ValentinHoracek/valentinhoracek.github.io`.
 
 Pipeline hardening: actions pinned to commit SHAs and updated by Dependabot ([.github/dependabot.yml](.github/dependabot.yml)), read-only token except `pages: write` for the deploy job, no persisted checkout credentials, job timeouts, and actionlint on the workflow files.
 

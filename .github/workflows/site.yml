@@ -11,6 +11,7 @@ name: Build, Check and Deploy Site
 #   pages:write + id-token:write and nothing else (no write access to the code).
 # - Checkouts do not keep the token in .git/config (persist-credentials: false).
 # - Every job has a timeout.
+# - The deployed files get signed build provenance (Sigstore, SLSA Build Level 2).
 
 on:
   push:
@@ -141,6 +142,8 @@ jobs:
     permissions:
       pages: write
       id-token: write
+      # Store the signed build provenance in the repo (Attestations).
+      attestations: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -150,6 +153,16 @@ jobs:
         with:
           name: site
           path: dist
+
+      - name: Sign build provenance
+        # A signed record for every file of the site: "built by this workflow, from this commit".
+        # Verify any live file, e.g.:
+        #   curl -sO https://valentinhoracek.com/index.html
+        #   gh attestation verify index.html --repo ValentinHoracek/valentinhoracek.github.io
+        # Runs before the deploy, so an unsigned site is never deployed.
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: 'dist/**'
 
       - name: Package site for Pages
         # v5 pairs with deploy-pages v5 (same artifact client). Hidden files must be
