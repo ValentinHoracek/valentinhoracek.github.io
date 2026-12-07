@@ -116,7 +116,7 @@ The pipeline has three jobs: **build → checks → deploy**. Every push and pul
    - HTML validation - html-validate, config [.htmlvalidate.json](.htmlvalidate.json).
    - Link check - lychee, config [lychee.toml](lychee.toml) (internal links, `#anchors` and external links; LinkedIn excluded).
    - Accessibility - pa11y-ci to WCAG 2.1 AA, config [.pa11yci.json](.pa11yci.json).
-3. **Deploy:** the checked `dist/` is deployed with `actions/deploy-pages` (Pages source: GitHub Actions). The deploy job then purges the Cloudflare cache (secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ZONE_ID` in the `github-pages` environment).
+3. **Deploy:** one job signs the build provenance and packages the checked `dist/`; a separate job deploys it with `actions/deploy-pages` (Pages source: GitHub Actions). The deploy job then purges the Cloudflare cache (secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ZONE_ID` in the `github-pages` environment).
 
 4. **Smoke test** - [scripts/smoke-test.py](scripts/smoke-test.py) via [smoke-test.yml](.github/workflows/smoke-test.yml): after each deploy it checks the live site (pages, redirects, security headers, TLS certificate) and that the live pages match the build. It also runs every day at 06:17 UTC and can be run locally: `python3 scripts/smoke-test.py`.
 
