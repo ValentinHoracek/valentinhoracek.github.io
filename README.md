@@ -102,6 +102,8 @@ The pipeline has three jobs: **build → checks → deploy**. Every push and pul
 
 6. **Build provenance** - before the deploy, every file of the site gets a signed record of the workflow and commit that built it (`actions/attest-build-provenance`, visible under Attestations). Verify a live file: `gh attestation verify index.html --repo ValentinHoracek/valentinhoracek.github.io`.
 
+7. **Lighthouse CI** - [lighthouserc.json](lighthouserc.json): main page, About and blog are measured 3 times each; the median must reach performance 90 and accessibility, best practices and SEO 100, or the deploy is stopped. The HTML reports are kept as the `lighthouse-reports` artifact of each run.
+
 Pipeline hardening: actions pinned to commit SHAs and updated by Dependabot ([.github/dependabot.yml](.github/dependabot.yml)), read-only token except `pages: write` for the deploy job, no persisted checkout credentials, job timeouts, and actionlint on the workflow files.
 
 Published paths:
