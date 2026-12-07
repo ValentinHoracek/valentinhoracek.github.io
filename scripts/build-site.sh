@@ -20,3 +20,12 @@ cp index.html about.html contact.html contact.vcf 404.html sitemap.xml robots.tx
 cp -R .well-known assets dist/
 touch dist/.nojekyll
 if [ -f CNAME ]; then cp CNAME dist/CNAME; fi
+
+# Cache busting: link the stylesheet with a fingerprint of its content (Main.min.css?v=<hash>).
+# Browsers keep CSS for hours; a new fingerprint makes them load the new file right after a deploy.
+css_hash="$(sha256sum dist/css/Main.min.css | cut -c1-10)"
+find dist -name '*.html' -exec sed -i -E "s#(href=\"/?css/Main\.min\.css)\"#\1?v=${css_hash}\"#g" {} +
+if ! grep -q "Main.min.css?v=${css_hash}" dist/index.html; then
+  echo "Cache busting failed: stylesheet link in dist/index.html not updated" >&2
+  exit 1
+fi

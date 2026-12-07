@@ -5,6 +5,16 @@ The format follows [Common Changelog](https://common-changelog.org/), which is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-12-07
+
+### Added
+
+- Check in the smoke test that no script is injected into the live pages ([#18](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/18))
+
+### Fixed
+
+- Load the new stylesheet right after a deploy instead of a cached one ([#18](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/18))
+
 ## [1.2.0] - 2026-12-07
 
 ### Added
@@ -47,6 +57,7 @@ _Initial release._
 - Require TLS 1.2 or newer in the smoke test ([#13](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/13))
 - Remove prohibited `aria-label` from the blog theme toggle ([#14](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/14))
 
+[1.2.1]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.2.1
 [1.2.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.2.0
 [1.1.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.1.0
 [1.0.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.0.0
