@@ -1,0 +1,102 @@
+name: Sign Release
+
+# For every published GitHub Release:
+# 1. build the site from the release tag (scripts/build-site.sh, same as the deploy),
+# 2. pack it as site-X.Y.Z.tar.gz,
+# 3. sign build provenance for the archive (Sigstore, SLSA Build Level 2),
+# 4. attach the archive and its signatures to the release.
+#
+# Verify a downloaded release:
+#   gh attestation verify site-1.0.0.tar.gz --repo ValentinHoracek/valentinhoracek.github.io
+#
+# Run by hand (Actions -> Sign Release -> Run workflow) to add the files to an older release.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to sign, e.g. v1.0.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  HUGO_VERSION: '0.125.7'
+  SASS_VERSION: '1.108.2'
+
+jobs:
+  sign-release:
+    name: Build and sign release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      # Attach the files to the release.
+      contents: write
+      # Sign the provenance (OIDC) and store it under Attestations.
+      id-token: write
+      attestations: write
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: Check release tag
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Release tag '$TAG' is not vX.Y.Z."
+            exit 1
+          fi
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+
+      - name: Check out release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+
+      - name: Check out build script
+        # The script comes from this workflow's commit, so older tags (created before the
+        # script existed) can be signed too. The site itself comes from the release tag.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: .ci
+          sparse-checkout: scripts
+          persist-credentials: false
+
+      - name: Install Hugo
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+
+      - name: Build site
+        run: bash .ci/scripts/build-site.sh
+
+      - name: Pack site
+        run: |
+          archive="site-${VERSION}.tar.gz"
+          tar --sort=name --owner=0 --group=0 --numeric-owner -czf "$archive" -C dist .
+          echo "ARCHIVE=$archive" >> "$GITHUB_ENV"
+
+      - name: Sign build provenance
+        id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ env.ARCHIVE }}
+
+      - name: Attach archive and signatures to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          # Sigstore bundle (for gh attestation / cosign) and the in-toto provenance (SLSA format).
+          cp "$BUNDLE" "${ARCHIVE}.sigstore.json"
+          jq -c '.dsseEnvelope' "$BUNDLE" > "${ARCHIVE}.intoto.jsonl"
+          gh release upload "$TAG" "$ARCHIVE" "${ARCHIVE}.sigstore.json" "${ARCHIVE}.intoto.jsonl" --clobber

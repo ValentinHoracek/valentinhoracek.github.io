@@ -60,28 +60,9 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Build Hugo blog into blog subpath
-        run: cd blog && hugo --destination ../dist/blog --baseURL "/blog/"
-
-      - name: Compile SCSS
-        # CSS is always built from SCSS here, so a forgotten local recompile cannot ship.
-        run: |
-          mkdir -p dist/css
-          npx --yes "sass@${SASS_VERSION}" --no-source-map scss/Main.scss dist/css/Main.css
-          npx --yes "sass@${SASS_VERSION}" --no-source-map --style=compressed scss/Main.scss dist/css/Main.min.css
-
-      - name: Assemble Pages payload
-        run: |
-          cp index.html dist/index.html
-          cp about.html dist/about.html
-          cp 404.html dist/404.html
-          cp sitemap.xml dist/sitemap.xml
-          cp robots.txt dist/robots.txt
-          cp favicon.ico dist/favicon.ico
-          cp -R .well-known dist/.well-known
-          cp -R assets dist/assets
-          touch dist/.nojekyll
-          if [ -f CNAME ]; then cp CNAME dist/CNAME; fi
+      - name: Build site (blog, CSS, pages)
+        # Same script as the release workflow: scripts/build-site.sh
+        run: bash scripts/build-site.sh
 
       - name: Upload built site
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
