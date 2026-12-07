@@ -1,0 +1,95 @@
+// Contact page (contact.html): opened from the NFC business card
+@use "../0-Utils/0-Utils" as *;
+
+.contact {
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: $space-lg * 2 $space-lg;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.contact__photo {
+    width: 10rem;
+    height: 10rem;
+    border: 1.5px solid $primary-color;
+    box-shadow: 0 0.6rem 1.4rem rgba($primary-color, 0.25);
+}
+
+.contact__name {
+    margin-top: $space-lg;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.contact__title {
+    margin-top: $space-xs;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.contact__roles {
+    margin-top: $space-xs;
+    font-size: 0.9rem;
+}
+
+.contact__save {
+    display: block;
+    width: 100%;
+    margin-top: $space-lg * 1.5;
+    padding: 0.9rem 1rem;
+    border: 1.5px solid $primary-color;
+    background: $primary-color;
+    color: $text-color;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    @include EaseOutTransformFast;
+    transition-property: transform;
+}
+
+.contact__save:hover,
+.contact__save:focus-visible {
+    transform: scale(1.03);
+}
+
+.contact__links {
+    width: 100%;
+    margin-top: $space-lg;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+}
+
+.contact__links a {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    padding: 0.7rem 1rem;
+    border: 1.5px solid $primary-color;
+    color: $primary-color;
+    text-align: left;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    @include EaseOutTransformFast;
+    transition-property: transform;
+}
+
+.contact__links a:hover,
+.contact__links a:focus-visible {
+    transform: translateX(4px);
+}
+
+.contact__links svg {
+    flex: none;
+    width: 1.4rem;
+    height: 1.4rem;
+    fill: currentColor;
+}

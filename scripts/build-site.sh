@@ -16,7 +16,7 @@ npx --yes "sass@${SASS_VERSION}" --no-source-map scss/Main.scss dist/css/Main.cs
 npx --yes "sass@${SASS_VERSION}" --no-source-map --style=compressed scss/Main.scss dist/css/Main.min.css
 
 # Pages and files of the site
-cp index.html about.html 404.html sitemap.xml robots.txt favicon.ico dist/
+cp index.html about.html contact.html contact.vcf 404.html sitemap.xml robots.txt favicon.ico dist/
 cp -R .well-known assets dist/
 touch dist/.nojekyll
 if [ -f CNAME ]; then cp CNAME dist/CNAME; fi
