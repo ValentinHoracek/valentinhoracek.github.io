@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+The format follows [Common Changelog](https://common-changelog.org/), which is based on
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-07
+
+_Initial release._
+
+### Added
+
+- Add landing page with Tech and Consulting roles and the About page ([`383fbf3`](https://github.com/ValentinHoracek/valentinhoracek.github.io/commit/383fbf3))
+- Serve the site on the custom domain valentinhoracek.com behind Cloudflare ([`b718a61`](https://github.com/ValentinHoracek/valentinhoracek.github.io/commit/b718a61))
+- Self-host fonts, so the site loads no external resources ([`9c774af`](https://github.com/ValentinHoracek/valentinhoracek.github.io/commit/9c774af))
+- Add `security.txt` and block AI training crawlers in `robots.txt` ([`409a639`](https://github.com/ValentinHoracek/valentinhoracek.github.io/commit/409a639), [`9208c9b`](https://github.com/ValentinHoracek/valentinhoracek.github.io/commit/9208c9b))
+- Add pipeline with site rules, HTML, link and accessibility checks and SHA-pinned actions ([`e16b3e7`](https://github.com/ValentinHoracek/valentinhoracek.github.io/commit/e16b3e7))
+- Add smoke test of the live site after each deploy and daily ([`ecbf9c6`](https://github.com/ValentinHoracek/valentinhoracek.github.io/commit/ecbf9c6))
+- Add 404 page, link previews, sitemap, canonical URLs, photo and print styles ([`1be642a`](https://github.com/ValentinHoracek/valentinhoracek.github.io/commit/1be642a))
+- Add OpenSSF Scorecard and the security policy ([`5153a5a`](https://github.com/ValentinHoracek/valentinhoracek.github.io/commit/5153a5a))
+- Add MIT license for the code ([#12](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/12))
+- Sign build provenance of every deployed file ([#13](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/13))
+- Add Lighthouse CI with minimum scores ([#14](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/14))
+- Document contribution process and release notes ([#15](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/15))
+
+### Fixed
+
+- Fix contrast of the active link in the blog navigation ([`e16b3e7`](https://github.com/ValentinHoracek/valentinhoracek.github.io/commit/e16b3e7))
+- Require TLS 1.2 or newer in the smoke test ([#13](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/13))
+- Remove prohibited `aria-label` from the blog theme toggle ([#14](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/14))
+
+[1.0.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.0.0
