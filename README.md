@@ -1,6 +1,7 @@
 # Valentin Horacek Website
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ValentinHoracek/valentinhoracek.github.io/badge)](https://scorecard.dev/viewer/?uri=github.com/ValentinHoracek/valentinhoracek.github.io)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17681/badge)](https://www.bestpractices.dev/projects/17681)
 
 Source code of https://valentinhoracek.com, the personal website of Valentin Horacek:
 professional profile (Tech and Consulting), About page with experience and skills, and a blog.
