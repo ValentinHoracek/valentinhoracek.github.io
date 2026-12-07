@@ -94,6 +94,8 @@ The pipeline has three jobs: **build → checks → deploy**. Every push and pul
    - Accessibility - pa11y-ci to WCAG 2.1 AA, config [.pa11yci.json](.pa11yci.json).
 3. **Deploy:** the checked `dist/` is deployed with `actions/deploy-pages` (Pages source: GitHub Actions). The deploy job then purges the Cloudflare cache (secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ZONE_ID` in the `github-pages` environment).
 
+4. **Smoke test** - [scripts/smoke-test.py](scripts/smoke-test.py) via [smoke-test.yml](.github/workflows/smoke-test.yml): after each deploy it checks the live site (pages, redirects, security headers, TLS certificate) and that the live pages match the build. It also runs every day at 06:17 UTC and can be run locally: `python3 scripts/smoke-test.py`.
+
 Pipeline hardening: actions pinned to commit SHAs and updated by Dependabot ([.github/dependabot.yml](.github/dependabot.yml)), read-only token except `pages: write` for the deploy job, no persisted checkout credentials, job timeouts, and actionlint on the workflow files.
 
 Published paths:

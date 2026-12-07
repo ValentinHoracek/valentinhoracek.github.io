@@ -1,6 +1,6 @@
 name: Build, Check and Deploy Site
 
-# Pipeline: build -> checks -> deploy.
+# Pipeline: build -> checks -> deploy -> smoke test (.github/workflows/smoke-test.yml).
 # Every push and pull request is built and checked.
 # Only a push to main/master is deployed, and only when all checks pass.
 #
@@ -185,3 +185,10 @@ jobs:
             echo "::error::Cloudflare cache purge failed: $response"
             exit 1
           fi
+
+  smoke-test:
+    name: Smoke test
+    needs: deploy
+    uses: ./.github/workflows/smoke-test.yml
+    with:
+      compare-with-build: true
