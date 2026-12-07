@@ -956,7 +956,7 @@ body.blog a:hover {
 .navigation-panel__home-link.is-active,
 .navigation-tree a.is-active {
   background: transparent;
-  color: rgb(51.0835913313%, 13.6222910217%, 13.6222910217%);
+  color: #f0a5a5;
   transform: none;
 }
 

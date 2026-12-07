@@ -84,9 +84,17 @@ Preview output directory:
 
 GitHub Pages deployment is defined in [/.github/workflows/hugo.yml](.github/workflows/hugo.yml):
 
-1. Hugo builds blog content into `dist/blog`
-2. Root landing assets are copied into `dist`
-3. Final site is published to `gh-pages`
+The pipeline has three jobs: **build → checks → deploy**. Every push and pull request is built and checked; only a push to `main` is deployed, and only when all checks pass.
+
+1. **Build:** Hugo builds the blog into `dist/blog`, SCSS is compiled into `dist/css` (CI always builds CSS from SCSS), root pages and assets are copied into `dist`.
+2. **Checks** on the built `dist/`:
+   - Site rules - [scripts/check-site-rules.py](scripts/check-site-rules.py): nothing that breaks the Content-Security-Policy (no scripts, inline styles or external resources), required files present, `security.txt` not expired.
+   - HTML validation - html-validate, config [.htmlvalidate.json](.htmlvalidate.json).
+   - Link check - lychee, config [lychee.toml](lychee.toml) (internal links, `#anchors` and external links; LinkedIn excluded).
+   - Accessibility - pa11y-ci to WCAG 2.1 AA, config [.pa11yci.json](.pa11yci.json).
+3. **Deploy:** the checked `dist/` is deployed with `actions/deploy-pages` (Pages source: GitHub Actions). The deploy job then purges the Cloudflare cache (secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ZONE_ID` in the `github-pages` environment).
+
+Pipeline hardening: actions pinned to commit SHAs and updated by Dependabot ([.github/dependabot.yml](.github/dependabot.yml)), read-only token except `pages: write` for the deploy job, no persisted checkout credentials, job timeouts, and actionlint on the workflow files.
 
 Published paths:
 

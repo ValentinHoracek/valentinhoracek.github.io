@@ -1,0 +1,25 @@
+# Dependabot keeps the SHA-pinned GitHub Actions up to date.
+# Once a week it opens a pull request; the pipeline checks run on it,
+# and the update is applied when the pull request is merged.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      # Minor and patch updates come together in one pull request.
+      actions-minor-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # upload-pages-artifact v4 leaves out hidden files, which would drop
+      # .well-known/security.txt from the site. v5 can keep them with
+      # include-hidden-files: true - upgrade by hand and set that input.
+      - dependency-name: actions/upload-pages-artifact
+        update-types:
+          - version-update:semver-major
+    commit-message:
+      prefix: ci

@@ -14,7 +14,7 @@ $_blog-toc-width: 17rem;
 $_blog-text: $title-text-color; // Light mode body text
 $_blog-heading-light: $title-text-color;
 $_blog-heading-dark: $title-accent-color;
-$_panel-active-text: color.adjust($tertiary-color, $lightness: 10%);
+$_panel-active-text: $title-accent-color; // same pink as the blog headings; contrast ~10:1 on the dark panel
 $_blog-blockquote-text: color.adjust($_blog-text, $lightness: 6%);
 
 // Blog-specific design

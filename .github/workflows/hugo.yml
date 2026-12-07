@@ -1,51 +1,185 @@
-name: Build and Deploy Hugo Blog
+name: Build, Check and Deploy Site
+
+# Pipeline: build -> checks -> deploy.
+# Every push and pull request is built and checked.
+# Only a push to main/master is deployed, and only when all checks pass.
+#
+# Hardening:
+# - Every action is pinned to a full commit SHA (tags can be moved, SHAs cannot).
+#   The comment after the SHA is the release; Dependabot keeps both up to date.
+# - Least privilege: the workflow can only read the repo. The deploy job gets
+#   pages:write + id-token:write and nothing else (no write access to the code).
+# - Checkouts do not keep the token in .git/config (persist-credentials: false).
+# - Every job has a timeout.
 
 on:
   push:
     branches:
       - main
       - master
+  pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  # Cancel superseded runs on pull requests only; never cancel a running deploy.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  HUGO_VERSION: '0.125.7'
+  SASS_VERSION: '1.108.2'
+  HTML_VALIDATE_VERSION: '9.7.2'
+  PA11Y_CI_VERSION: '4.1.1'
+  ACTIONLINT_VERSION: '1.7.12'
 
 jobs:
-  deploy:
+  build:
+    name: Build site
     runs-on: ubuntu-latest
-
+    timeout-minutes: 10
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Install Hugo
-        uses: peaceiris/actions-hugo@v3
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         with:
-          hugo-version: '0.125.7'
+          hugo-version: ${{ env.HUGO_VERSION }}
           extended: true
 
-      - name: Build Hugo site into blog subpath
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+
+      - name: Build Hugo blog into blog subpath
         run: cd blog && hugo --destination ../dist/blog --baseURL "/blog/"
+
+      - name: Compile SCSS
+        # CSS is always built from SCSS here, so a forgotten local recompile cannot ship.
+        run: |
+          mkdir -p dist/css
+          npx --yes "sass@${SASS_VERSION}" --no-source-map scss/Main.scss dist/css/Main.css
+          npx --yes "sass@${SASS_VERSION}" --no-source-map --style=compressed scss/Main.scss dist/css/Main.min.css
 
       - name: Assemble Pages payload
         run: |
-          mkdir -p dist
           cp index.html dist/index.html
           cp about.html dist/about.html
           cp robots.txt dist/robots.txt
           cp favicon.ico dist/favicon.ico
           cp -R .well-known dist/.well-known
-          cp -R css dist/css
           cp -R assets dist/assets
           touch dist/.nojekyll
           if [ -f CNAME ]; then cp CNAME dist/CNAME; fi
 
-      - name: Publish to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Upload built site
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
-          publish_branch: gh-pages
-          force_orphan: true
+          name: site
+          path: dist
+          include-hidden-files: true
+          retention-days: 7
+
+  checks:
+    name: Quality checks
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Lint workflow files (actionlint + shellcheck)
+        run: docker run --rm -v "$PWD:/repo" --workdir /repo "rhysd/actionlint:${ACTIONLINT_VERSION}" -color
+
+      - name: Download built site
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: site
+          path: dist
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+
+      - name: Site rules (CSP, required files, security.txt)
+        run: python3 scripts/check-site-rules.py dist
+
+      - name: HTML validation
+        run: npx --yes "html-validate@${HTML_VALIDATE_VERSION}" --config .htmlvalidate.json "dist/**/*.html"
+
+      - name: Link check
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --config lychee.toml --root-dir "${{ github.workspace }}/dist" dist
+          fail: true
+
+      - name: Accessibility (WCAG 2.1 AA)
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory dist &
+          npx --yes wait-on@8 --timeout 30000 http://127.0.0.1:8080/index.html
+          npx --yes "pa11y-ci@${PA11Y_CI_VERSION}" --config .pa11yci.json
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: checks
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download built site
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: site
+          path: dist
+
+      - name: Package site for Pages
+        # v3 keeps hidden files (.well-known/security.txt, .nojekyll).
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+
+      - name: Purge Cloudflare cache
+        # Secrets live in the github-pages environment, so only this job can read them.
+        # The token is limited to "Cache Purge" on the valentinhoracek.com zone.
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ZONE_ID" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ZONE_ID is not set in the github-pages environment."
+            exit 1
+          fi
+          # Give GitHub's own CDN a moment to serve the new version before Cloudflare refetches it.
+          sleep 20
+          response=$(curl -sS -X POST \
+            "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}')
+          if echo "$response" | grep -q '"success":true'; then
+            echo "Cloudflare cache purged."
+          else
+            echo "::error::Cloudflare cache purge failed: $response"
+            exit 1
+          fi
