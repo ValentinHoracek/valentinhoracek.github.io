@@ -150,10 +150,12 @@ jobs:
           path: dist
 
       - name: Package site for Pages
-        # v3 keeps hidden files (.well-known/security.txt, .nojekyll).
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        # v5 pairs with deploy-pages v5 (same artifact client). Hidden files must be
+        # kept explicitly, otherwise .well-known/security.txt and .nojekyll are dropped.
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
+          include-hidden-files: true
 
       - name: Deploy to GitHub Pages
         id: deployment

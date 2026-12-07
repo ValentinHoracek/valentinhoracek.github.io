@@ -15,9 +15,8 @@ updates:
           - minor
           - patch
     ignore:
-      # upload-pages-artifact v4 leaves out hidden files, which would drop
-      # .well-known/security.txt from the site. v5 can keep them with
-      # include-hidden-files: true - upgrade by hand and set that input.
+      # upload-pages-artifact: check by hand that a new major still keeps hidden files
+      # (include-hidden-files) - .well-known/security.txt must stay on the site.
       - dependency-name: actions/upload-pages-artifact
         update-types:
           - version-update:semver-major
