@@ -90,10 +90,17 @@ class Result:
         print(f"::warning::{message}")
 
 
+def tls_context():
+    """Verified TLS, at least 1.2 (the same minimum as set in Cloudflare)."""
+    context = ssl.create_default_context()
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
+    return context
+
+
 def request(path, host=HOST, scheme="https"):
     """One request without following redirects. Returns (status, headers, body)."""
     if scheme == "https":
-        connection = http.client.HTTPSConnection(host, timeout=20, context=ssl.create_default_context())
+        connection = http.client.HTTPSConnection(host, timeout=20, context=tls_context())
     else:
         connection = http.client.HTTPConnection(host, timeout=20)
     try:
@@ -184,7 +191,7 @@ def check_headers(result):
 def check_certificate(result):
     print("TLS certificate:")
     try:
-        context = ssl.create_default_context()
+        context = tls_context()
         with socket.create_connection((HOST, 443), timeout=20) as raw:
             with context.wrap_socket(raw, server_hostname=HOST) as tls:
                 cert = tls.getpeercert()
