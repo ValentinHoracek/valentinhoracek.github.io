@@ -35,6 +35,7 @@ jobs:
           cp index.html dist/index.html
           cp about.html dist/about.html
           cp robots.txt dist/robots.txt
+          cp favicon.ico dist/favicon.ico
           cp -R .well-known dist/.well-known
           cp -R css dist/css
           cp -R assets dist/assets
