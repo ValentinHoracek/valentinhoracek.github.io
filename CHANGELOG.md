@@ -5,6 +5,12 @@ The format follows [Common Changelog](https://common-changelog.org/), which is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-07
+
+### Added
+
+- Add contact page with a vCard (no phone number) for the NFC business card ([#17](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/17))
+
 ## [1.1.0] - 2026-12-07
 
 ### Changed
@@ -41,5 +47,6 @@ _Initial release._
 - Require TLS 1.2 or newer in the smoke test ([#13](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/13))
 - Remove prohibited `aria-label` from the blog theme toggle ([#14](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/14))
 
+[1.2.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.2.0
 [1.1.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.1.0
 [1.0.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.0.0

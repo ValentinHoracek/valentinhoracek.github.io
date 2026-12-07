@@ -19,6 +19,8 @@ from pathlib import Path
 REQUIRED_FILES = [
     "index.html",
     "about.html",
+    "contact.html",
+    "contact.vcf",
     "404.html",
     "sitemap.xml",
     "assets/img/og-image.png",

@@ -15,6 +15,8 @@ deployed by GitHub Actions, and served by GitHub Pages behind Cloudflare.
 | `/` | landing page |
 | `/about.html` | experience, projects, education, certifications, skills |
 | `/blog/` | blog |
+| `/contact.html` | contact page (opened from the NFC business card) |
+| `/contact.vcf` | vCard: name, title, email, links, photo (no phone) |
 | `/404.html` | page for unknown addresses |
 | `/sitemap.xml`, `/robots.txt` | for search engines and crawlers |
 | `/.well-known/security.txt` | security contact (RFC 9116) |
