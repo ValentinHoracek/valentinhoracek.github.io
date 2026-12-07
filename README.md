@@ -1,6 +1,7 @@
 # Valentin Horacek Website
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ValentinHoracek/valentinhoracek.github.io/badge)](https://scorecard.dev/viewer/?uri=github.com/ValentinHoracek/valentinhoracek.github.io)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17681/badge)](https://www.bestpractices.dev/projects/17681)
 
 Source code of https://valentinhoracek.com, the personal website of Valentin Horacek:
 professional profile (Tech and Consulting), About page with experience and skills, and a blog.
@@ -122,6 +123,8 @@ The pipeline has three jobs: **build → checks → deploy**. Every push and pul
 6. **Build provenance** - before the deploy, every file of the site gets a signed record of the workflow and commit that built it (`actions/attest-build-provenance`, visible under Attestations). Verify a live file: `gh attestation verify index.html --repo ValentinHoracek/valentinhoracek.github.io`.
 
 7. **Lighthouse CI** - [lighthouserc.json](lighthouserc.json): main page, About and blog are measured 3 times each; the median must reach performance 90 and accessibility, best practices and SEO 100, or the deploy is stopped. The HTML reports are kept as the `lighthouse-reports` artifact of each run.
+
+8. **Signed releases** - every GitHub Release gets `site-X.Y.Z.tar.gz` with signed build provenance (`.sigstore.json`, `.intoto.jsonl`) from [release.yml](.github/workflows/release.yml). The site is built by the same [scripts/build-site.sh](scripts/build-site.sh) as the deploy. Verify: `gh attestation verify site-1.0.0.tar.gz --repo ValentinHoracek/valentinhoracek.github.io`.
 
 Pipeline hardening: actions pinned to commit SHAs and updated by Dependabot ([.github/dependabot.yml](.github/dependabot.yml)), read-only token except `pages: write` for the deploy job, no persisted checkout credentials, job timeouts, and actionlint on the workflow files.
 

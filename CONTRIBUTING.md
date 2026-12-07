@@ -61,6 +61,8 @@ Releases follow [Semantic Versioning](https://semver.org/) (`1.0.0`) and the not
 
 For a release: add the entry to CHANGELOG.md in the pull request, merge it, then create a
 GitHub Release with the tag `vX.Y.Z` on `main` and the same notes.
+The workflow [release.yml](.github/workflows/release.yml) then attaches the signed site archive
+(`site-X.Y.Z.tar.gz` with its Sigstore and in-toto provenance) to the release.
 
 - **Major** (`2.0.0`): the site is redesigned or URLs are removed or moved.
 - **Minor** (`1.1.0`): a new page, section or feature.

@@ -5,6 +5,17 @@ The format follows [Common Changelog](https://common-changelog.org/), which is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-07
+
+### Changed
+
+- Build the site with one script shared by the deploy and the release ([#16](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/16))
+
+### Added
+
+- Attach a signed site archive with build provenance to every GitHub Release ([#16](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/16))
+- Add the OpenSSF Best Practices badge (passing) ([#16](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/16))
+
 ## [1.0.0] - 2026-12-07
 
 _Initial release._
@@ -30,4 +41,5 @@ _Initial release._
 - Require TLS 1.2 or newer in the smoke test ([#13](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/13))
 - Remove prohibited `aria-label` from the blog theme toggle ([#14](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/14))
 
+[1.1.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.1.0
 [1.0.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.0.0
