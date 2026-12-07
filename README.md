@@ -1,5 +1,7 @@
 # Valentin Horacek Website
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ValentinHoracek/valentinhoracek.github.io/badge)](https://scorecard.dev/viewer/?uri=github.com/ValentinHoracek/valentinhoracek.github.io)
+
 This repository contains:
 
 1. A root landing page focused on Systems and Performance.
@@ -95,6 +97,8 @@ The pipeline has three jobs: **build → checks → deploy**. Every push and pul
 3. **Deploy:** the checked `dist/` is deployed with `actions/deploy-pages` (Pages source: GitHub Actions). The deploy job then purges the Cloudflare cache (secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ZONE_ID` in the `github-pages` environment).
 
 4. **Smoke test** - [scripts/smoke-test.py](scripts/smoke-test.py) via [smoke-test.yml](.github/workflows/smoke-test.yml): after each deploy it checks the live site (pages, redirects, security headers, TLS certificate) and that the live pages match the build. It also runs every day at 06:17 UTC and can be run locally: `python3 scripts/smoke-test.py`.
+
+5. **OpenSSF Scorecard** - [scorecard.yml](.github/workflows/scorecard.yml) rates the repository security practices on every push to main and weekly; findings are in the Security tab, the score is in the badge above. Vulnerability reports: [SECURITY.md](SECURITY.md).
 
 Pipeline hardening: actions pinned to commit SHAs and updated by Dependabot ([.github/dependabot.yml](.github/dependabot.yml)), read-only token except `pages: write` for the deploy job, no persisted checkout credentials, job timeouts, and actionlint on the workflow files.
 
