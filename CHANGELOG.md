@@ -5,6 +5,25 @@ The format follows [Common Changelog](https://common-changelog.org/), which is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-08
+
+### Changed
+
+- License the blog articles under CC BY-NC 4.0 and link the licenses in the blog footer ([#22](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/22))
+- Show the current year in the blog footer instead of a fixed one ([#22](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/22))
+- Rename the blog to "Engineering & Delivery" with a new description ([#22](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/22))
+
+### Added
+
+- Add Open Graph preview cards and canonical links to the blog pages ([#22](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/22))
+- Add an RSS feed of the articles at /blog/index.xml ([#22](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/22))
+- Add the blog sitemap and the contact page to the sitemaps ([#22](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/22))
+- Turn off animations for visitors who prefer reduced motion ([#22](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/22))
+
+### Fixed
+
+- Highlight the name in the top bar on hover, like the icons ([#22](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/22))
+
 ## [1.3.1] - 2026-12-07
 
 ### Fixed
@@ -79,6 +98,7 @@ _Initial release._
 - Require TLS 1.2 or newer in the smoke test ([#13](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/13))
 - Remove prohibited `aria-label` from the blog theme toggle ([#14](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/14))
 
+[1.4.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.4.0
 [1.3.1]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.3.1
 [1.3.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.3.0
 [1.2.1]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.2.1

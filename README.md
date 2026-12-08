@@ -139,7 +139,12 @@ Published paths:
 
 The code (HTML templates, SCSS, workflows and scripts) is licensed under the [MIT License](LICENSE).
 
-The content is **not** covered by the MIT License: the texts of the pages and the blog, the CV,
+The blog articles (`blog/content/`) are licensed under
+[Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/):
+you may share and adapt them for non-commercial purposes if you credit the author and link to the original.
+Code snippets in the articles are under the MIT License, like the rest of the code.
+
+Everything else is **not** licensed for reuse: the texts of the other pages, the CV,
 the photos (`assets/img/`) and the personal information on the site are © Valentin Horacek,
 all rights reserved. Do not reuse them without permission.
 Third-party fonts in `assets/fonts/` keep their own licenses: IBM Plex Mono under the SIL Open Font License

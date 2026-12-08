@@ -1,12 +1,17 @@
-baseURL = "https://example.com/blog/"
+baseURL = "https://valentinhoracek.com/blog/"
 locale = "en-us"
 title = "Valentin Horacek | Technical Journal"
 relativeURLs = false
 canonifyURLs = false
+# Categories stay as post metadata; no category or tag list pages.
+disableKinds = ["taxonomy", "term"]
 
 [params]
-  description = "Exploring the architecture of code, the dynamics of leadership, and the discipline of movement."
+  description = "Notes on building and running .NET systems, CI/CD pipelines and secure infrastructure, and on delivering business results through IT governance."
   landingPage = "/"
+  # Preview card for links shared on LinkedIn and other sites (Open Graph), same image as the landing page.
+  ogImage = "https://valentinhoracek.com/assets/img/og-image.png"
+  ogImageAlt = "Valentin Horacek – Tech: Senior .NET Engineer, DevOps / DevSecOps, Platform Engineer. Consulting: Technical Delivery Manager, IT Governance."
 
 [markup]
   [markup.goldmark]
@@ -23,9 +28,13 @@ canonifyURLs = false
     ordered = false
 
 [outputs]
-  home = ["HTML"]
+  # RSS feed of the articles: /blog/index.xml
+  home = ["HTML", "RSS"]
   section = ["HTML"]
   page = ["HTML"]
+
+[services.rss]
+  limit = 20
 
 [[menu.main]]
   name = "Blog"

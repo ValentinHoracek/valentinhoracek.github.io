@@ -57,3 +57,23 @@ h1 {
 h2 {
     font-size: 3rem;
 }
+
+// Visitors who turn off animations in their system (Windows: "Animation effects", macOS/iOS:
+// "Reduce motion") get no transitions, hover lifts or smooth scrolling.
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    a:hover,
+    a:focus-visible,
+    button:hover,
+    label:hover {
+        transform: none !important;
+    }
+}
