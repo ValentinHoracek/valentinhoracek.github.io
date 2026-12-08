@@ -6,6 +6,10 @@
 /blog/resources/_gen/
 /blog/.hugo_build.lock
 
+# Python bytecode (created when the scripts run locally)
+__pycache__/
+*.pyc
+
 # Common OS noise
 Thumbs.db
 .DS_Store

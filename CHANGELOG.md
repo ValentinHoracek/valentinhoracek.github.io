@@ -5,6 +5,17 @@ The format follows [Common Changelog](https://common-changelog.org/), which is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.4.1] - 2026-12-08
+
+### Removed
+
+- Remove two unused photos that were published with the site ([#23](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/23))
+- Remove the unused Jekyll configuration and committed Python bytecode ([#23](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/23))
+
+### Fixed
+
+- Ignore Python bytecode in Git ([#23](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/23))
+
 ## [1.4.0] - 2026-12-08
 
 ### Changed
@@ -98,6 +109,7 @@ _Initial release._
 - Require TLS 1.2 or newer in the smoke test ([#13](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/13))
 - Remove prohibited `aria-label` from the blog theme toggle ([#14](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/14))
 
+[1.4.1]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.4.1
 [1.4.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.4.0
 [1.3.1]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.3.1
 [1.3.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.3.0
