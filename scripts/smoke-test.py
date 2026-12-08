@@ -36,6 +36,8 @@ PATHS = [
     "/contact.vcf",
     "/robots.txt",
     "/sitemap.xml",
+    "/blog/index.xml",
+    "/blog/sitemap.xml",
     "/assets/img/og-image.png",
     "/.well-known/security.txt",
     "/favicon.ico",

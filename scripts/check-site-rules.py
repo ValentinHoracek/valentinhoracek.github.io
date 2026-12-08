@@ -26,6 +26,8 @@ REQUIRED_FILES = [
     "assets/img/og-image.png",
     "assets/img/headshot.jpg",
     "blog/index.html",
+    "blog/index.xml",
+    "blog/sitemap.xml",
     "css/Main.min.css",
     "favicon.ico",
     "robots.txt",
@@ -114,6 +116,18 @@ def check_required(root, errors):
             errors.append(f"missing file: {name}")
 
 
+BLOG_HEAD_TAGS = ('rel="canonical"', 'property="og:title"', 'property="og:image"', 'application/rss+xml')
+
+
+def check_blog_head(root, errors):
+    """Every blog page needs a canonical link, a preview card (Open Graph) and the feed link."""
+    for page in sorted((root / "blog").rglob("*.html")):
+        text = page.read_text(encoding="utf-8")
+        for tag in BLOG_HEAD_TAGS:
+            if tag not in text:
+                errors.append(f"{page.relative_to(root)}: missing {tag} in <head> (preview card / feed)")
+
+
 def check_security_txt(root, errors, warnings):
     path = root / ".well-known/security.txt"
     if not path.is_file():
@@ -138,6 +152,7 @@ def main():
     errors, warnings = [], []
 
     check_required(root, errors)
+    check_blog_head(root, errors)
     pages = check_pages(root, errors)
     check_css(root, errors)
     check_security_txt(root, errors, warnings)

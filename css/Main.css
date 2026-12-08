@@ -146,6 +146,22 @@ h2 {
   font-size: 3rem;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  a:hover,
+  a:focus-visible,
+  button:hover,
+  label:hover {
+    transform: none !important;
+  }
+}
 /*
     Typography
 */
@@ -818,6 +834,18 @@ body.blog .about-top a:focus-visible {
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.82rem;
   line-height: 1.6;
+}
+
+.blog-footer a,
+.blog-footer a:visited {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.blog-footer a:hover,
+.blog-footer a:focus-visible {
+  color: #f0a5a5;
 }
 
 .sidebar {
@@ -1618,6 +1646,12 @@ body.about {
 .about-top__name {
   font-weight: 800;
   font-size: clamp(1rem, 2vw, 1.4rem);
+  transition: color 0.2s ease;
+}
+
+.about-top__name:hover,
+.about-top__name:focus-visible {
+  color: #5a1818;
 }
 
 .about-top__icons {

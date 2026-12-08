@@ -201,6 +201,18 @@ body.blog .about-top a:focus-visible {
     line-height: 1.6;
 }
 
+.blog-footer a,
+.blog-footer a:visited {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.blog-footer a:hover,
+.blog-footer a:focus-visible {
+    color: $title-accent-color;
+}
+
 .sidebar {
     position: sticky;
     top: calc(#{$_header-height} + 1rem);

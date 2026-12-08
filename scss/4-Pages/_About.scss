@@ -47,6 +47,13 @@ body.about {
 .about-top__name {
     font-weight: 800;
     font-size: clamp(1rem, 2vw, 1.4rem);
+    transition: color 0.2s ease;
+}
+
+// The name is a link home too: same hover colour as the icons, without the lift.
+.about-top__name:hover,
+.about-top__name:focus-visible {
+    color: $tertiary-color;
 }
 
 .about-top__icons {

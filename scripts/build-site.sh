@@ -10,7 +10,9 @@ rm -rf dist
 mkdir -p dist/css
 
 # Blog (Hugo) under /blog
-(cd blog && hugo --destination ../dist/blog --baseURL "/blog/")
+# baseURL (https://valentinhoracek.com/blog/) is set in blog/hugo.toml: canonical links, Open Graph,
+# the RSS feed and the sitemap need absolute addresses. Links between pages stay relative.
+(cd blog && hugo --destination ../dist/blog)
 
 # CSS is always built from SCSS, so a forgotten local recompile cannot ship.
 npx --yes "sass@${SASS_VERSION}" --no-source-map scss/Main.scss dist/css/Main.css
