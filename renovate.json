@@ -18,7 +18,5 @@
   "internalChecksFilter": "strict",
   "schedule": ["before 6am on monday"],
   "timezone": "Europe/Prague",
-  "semanticCommits": "enabled",
-  "semanticCommitType": "ci",
-  "semanticCommitScope": null
+  "semanticCommits": "enabled"
 }
