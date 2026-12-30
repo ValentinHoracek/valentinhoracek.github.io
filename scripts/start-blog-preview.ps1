@@ -35,7 +35,7 @@ if (Test-Path $serverStateFile) {
     Remove-Item $serverStateFile -Force
 }
 
-$process = Start-Process -FilePath $serveExe -ArgumentList '--directory', $distRoot, '--port', $Port -PassThru -WindowStyle Hidden
+$process = Start-Process -FilePath $serveExe -ArgumentList '--directory', $distRoot, '--port', $Port, '--default-extensions:.html' -PassThru -WindowStyle Hidden
 Set-Content -Path $serverStateFile -Value $process.Id
 
 "Preview server running at http://localhost:$Port/blog/"
