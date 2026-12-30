@@ -16,6 +16,7 @@ The format follows [Common Changelog](https://common-changelog.org/), which is b
 ### Added
 
 - Add dark mode with the light/dark toggle to the About and contact pages ([#26](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/26))
+- Add Kubernetes and community work to the About page ([#26](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/26))
 
 ### Removed
 
