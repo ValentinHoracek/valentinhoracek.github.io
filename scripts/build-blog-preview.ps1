@@ -41,7 +41,9 @@ if ($LASTEXITCODE -ne 0) {
     throw 'Hugo build failed.'
 }
 
-Copy-Item (Join-Path $repoRoot 'index.html') (Join-Path $distRoot 'index.html')
+foreach ($page in 'index.html', 'about.html', 'contact.html', 'contact.vcf', '404.html') {
+    Copy-Item (Join-Path $repoRoot $page) (Join-Path $distRoot $page)
+}
 Copy-Item (Join-Path $repoRoot 'css') (Join-Path $distRoot 'css') -Recurse
 Copy-Item (Join-Path $repoRoot 'assets') (Join-Path $distRoot 'assets') -Recurse
 if (Test-Path (Join-Path $repoRoot 'favicon.ico')) {

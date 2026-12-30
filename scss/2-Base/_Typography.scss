@@ -38,6 +38,26 @@
     font-display: swap;
 }
 
+// Small Hack files (33 KB instead of 106 KB) with the characters in unicode-range, for a faster first load.
+// Declared after the full files, so browsers use them first; the full files load only for other characters.
+@font-face {
+    font-family: 'Hack';
+    src: url('/assets/fonts/hack/hack-regular-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0020-007E, U+00A0-024F, U+02C6-02DD, U+2010-2044, U+20AC, U+2122, U+2190-2193, U+2212;
+}
+
+@font-face {
+    font-family: 'Hack';
+    src: url('/assets/fonts/hack/hack-bold-latin.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0020-007E, U+00A0-024F, U+02C6-02DD, U+2010-2044, U+20AC, U+2122, U+2190-2193, U+2212;
+}
+
 // IBM Plex Mono, self-hosted (SIL OFL 1.1, files from Fontsource 5.3.2).
 // No request to Google Fonts: visitor IP addresses stay on this site.
 @font-face {

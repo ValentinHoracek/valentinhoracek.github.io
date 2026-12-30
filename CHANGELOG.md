@@ -5,6 +5,28 @@ The format follows [Common Changelog](https://common-changelog.org/), which is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2026-12-30
+
+### Changed
+
+- Replace the blog icon on the home page with a link to the contact page ([#26](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/26))
+- Link the About and contact pages without `.html`; the old addresses still work ([#26](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/26))
+- Load smaller font files for a faster first load ([#26](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/26))
+
+### Added
+
+- Add dark mode with the light/dark toggle to the About and contact pages ([#26](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/26))
+- Add Kubernetes and community work to the About page ([#26](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/26))
+
+### Removed
+
+- Remove the blog link from the 404 page until the first articles are published ([#26](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/26))
+- Remove the LinkedIn and GitHub icons from the contact page header ([#26](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/26))
+
+### Fixed
+
+- Include the About and contact pages in the local preview ([#26](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/26))
+
 ## [1.4.1] - 2026-12-08
 
 ### Removed
@@ -109,6 +131,7 @@ _Initial release._
 - Require TLS 1.2 or newer in the smoke test ([#13](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/13))
 - Remove prohibited `aria-label` from the blog theme toggle ([#14](https://github.com/ValentinHoracek/valentinhoracek.github.io/pull/14))
 
+[1.5.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.5.0
 [1.4.1]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.4.1
 [1.4.0]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.4.0
 [1.3.1]: https://github.com/ValentinHoracek/valentinhoracek.github.io/releases/tag/v1.3.1

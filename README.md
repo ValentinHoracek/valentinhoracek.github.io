@@ -13,9 +13,9 @@ deployed by GitHub Actions, and served by GitHub Pages behind Cloudflare.
 | URL | Content |
 |---|---|
 | `/` | landing page |
-| `/about.html` | experience, projects, education, certifications, skills |
+| `/about` | experience, projects, education, certifications, skills |
 | `/blog/` | blog |
-| `/contact.html` | contact page (opened from the NFC business card) |
+| `/contact` | contact page (the NFC business card opens it as `/contact.html`) |
 | `/contact.vcf` | vCard: name, title, email, links, photo (no phone) |
 | `/404.html` | page for unknown addresses |
 | `/sitemap.xml`, `/robots.txt` | for search engines and crawlers |
@@ -73,11 +73,12 @@ Generated files:
 
 ## Theme Behavior
 
-The blog theme toggle is CSS-only (no JavaScript).
+The theme toggle on the blog, About and Contact pages is CSS-only (no JavaScript).
+The choice is not remembered: every page starts with the system setting.
 
 1. Default follows `prefers-color-scheme`
 2. Manual override is done with the checkbox in [blog/layouts/_default/baseof.html](blog/layouts/_default/baseof.html)
-3. Theme logic is implemented in [scss/4-Pages/_Blog.scss](scss/4-Pages/_Blog.scss)
+3. Theme logic is implemented in [scss/4-Pages/_Blog.scss](scss/4-Pages/_Blog.scss) (blog) and [scss/4-Pages/_About.scss](scss/4-Pages/_About.scss) (About and Contact)
 
 ## Content Structure
 

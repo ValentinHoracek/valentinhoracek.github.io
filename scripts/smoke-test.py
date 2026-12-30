@@ -30,9 +30,11 @@ HOST = "valentinhoracek.com"
 
 PATHS = [
     "/",
+    "/about",
     "/about.html",
     "/blog/",
-    "/contact.html",
+    "/contact",
+    "/contact.html",  # opened from the NFC business card
     "/contact.vcf",
     "/robots.txt",
     "/sitemap.xml",
@@ -52,6 +54,7 @@ PATHS = [
 #               managed block to robots.txt for some clients)
 COMPARE = {
     "/": ("index.html", "equal"),
+    "/about": ("about.html", "equal"),
     "/about.html": ("about.html", "equal"),
     "/robots.txt": ("robots.txt", "contains"),
     "/.well-known/security.txt": (".well-known/security.txt", "equal"),
@@ -136,7 +139,7 @@ def check_no_scripts(result):
     """The site has no JavaScript (CSP blocks it). Catch scripts added on the way,
     e.g. by Cloudflare features such as Email Address Obfuscation or Rocket Loader."""
     print("No scripts on live pages:")
-    for path in ("/", "/about.html", "/contact.html", "/blog/"):
+    for path in ("/", "/about", "/contact", "/blog/"):
         try:
             status, _, body = request(f"{path}?smoke={int(time.time())}")
         except OSError as error:
@@ -193,7 +196,7 @@ def check_redirects(result, max_hops=3):
 
 def check_headers(result):
     print("Security headers:")
-    for path in ("/", "/about.html", "/blog/"):
+    for path in ("/", "/about", "/contact", "/blog/"):
         try:
             _, headers, _ = request(path)
         except OSError as error:

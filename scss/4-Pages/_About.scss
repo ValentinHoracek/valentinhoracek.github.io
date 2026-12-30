@@ -9,11 +9,48 @@
 $_about-top-height: 3.5rem;
 $_about-nav-width: clamp(12rem, 20vw, 18rem);
 
+// Page colours of About and Contact. The dark theme changes only these values.
+@mixin _DarkColors {
+    --page-background: #{$title-text-color};
+    --page-text: #{$text-color};
+    --page-heading: #{$title-accent-color};
+    --page-accent: #{$title-accent-color};
+    --page-marker: #{$title-accent-color};
+    --page-line: #{rgba($title-accent-color, 0.25)};
+    --page-shadow: #{rgba($secondary-color, 0.35)};
+    --page-button: #{$title-accent-color};
+    --page-button-text: #{$title-text-color};
+}
+
 body.about {
-    background: $text-color;
-    color: $primary-color;
+    --page-background: #{$text-color};
+    --page-text: #{$primary-color};
+    --page-heading: #{$primary-color};
+    --page-accent: #{$primary-color};
+    --page-marker: #{$tertiary-color};
+    --page-line: #{rgba($primary-color, 0.15)};
+    --page-shadow: #{rgba($primary-color, 0.25)};
+    --page-button: #{$primary-color};
+    --page-button-text: #{$text-color};
+
+    background: var(--page-background);
+    color: var(--page-text);
     font-family: $font-family-base;
     line-height: 1.6;
+}
+
+// Dark theme, only on pages with the toggle (not on 404) and only on screen (print stays light).
+// Same logic as on the blog: the system setting is the default, the toggle reverses it.
+@media screen and (prefers-color-scheme: dark) {
+    body.about:has(#theme-toggle:not(:checked)) {
+        @include _DarkColors;
+    }
+}
+
+@media screen and (prefers-color-scheme: light) {
+    body.about:has(#theme-toggle:checked) {
+        @include _DarkColors;
+    }
 }
 
 // Top bar
@@ -56,6 +93,7 @@ body.about {
     color: $tertiary-color;
 }
 
+.about-top__actions,
 .about-top__icons {
     display: flex;
     align-items: center;
@@ -135,10 +173,11 @@ body.about {
 .about-content section {
     scroll-margin-top: calc(#{$_about-top-height} + #{$space-md});
     padding: $space-lg 0;
-    border-bottom: 1px solid rgba($primary-color, 0.15);
+    border-bottom: 1px solid var(--page-line);
 }
 
 .about-content h2 {
+    color: var(--page-heading);
     font-size: clamp(1.4rem, 2.6vw, 2rem);
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -149,7 +188,7 @@ body.about {
 
 // Clicked section from the menu is highlighted
 .about-content section:target h2 {
-    border-left-color: $primary-color;
+    border-left-color: var(--page-accent);
 }
 
 .about-content p,
@@ -193,7 +232,7 @@ body.about {
 .about-item li::before,
 .about-list li::before {
     content: "* ";
-    color: $tertiary-color;
+    color: var(--page-marker);
 }
 
 .about-item b,
@@ -255,8 +294,8 @@ body.about {
     display: block;
     width: 100%;
     height: auto;
-    border: 1.5px solid $primary-color;
-    box-shadow: 0 0.6rem 1.4rem rgba($primary-color, 0.25);
+    border: 1.5px solid var(--page-accent);
+    box-shadow: 0 0.6rem 1.4rem var(--page-shadow);
 }
 
 @include MediaSmall {
@@ -329,6 +368,8 @@ body.about {
     }
 
     body.about {
+        --page-heading: #000;
+
         background: #fff;
         color: #000;
         line-height: 1.45;
@@ -348,6 +389,7 @@ body.about {
     }
 
     .about-top__home,
+    .about-top__actions,
     .about-top__icons,
     .about-nav {
         display: none;

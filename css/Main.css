@@ -194,6 +194,22 @@ h2 {
   font-display: swap;
 }
 @font-face {
+  font-family: "Hack";
+  src: url("/assets/fonts/hack/hack-regular-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-024F, U+02C6-02DD, U+2010-2044, U+20AC, U+2122, U+2190-2193, U+2212;
+}
+@font-face {
+  font-family: "Hack";
+  src: url("/assets/fonts/hack/hack-bold-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-024F, U+02C6-02DD, U+2010-2044, U+20AC, U+2122, U+2190-2193, U+2212;
+}
+@font-face {
   font-family: "IBM Plex Mono";
   src: url("/assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-ext-400-normal.woff2") format("woff2");
   font-weight: 400;
@@ -1610,12 +1626,47 @@ body.blog.blog--dark .post-body h3 {
     No JavaScript: the clicked section is highlighted with :target.
 */
 body.about {
-  background: #fff5f5;
-  color: #451212;
+  --page-background: #fff5f5;
+  --page-text: #451212;
+  --page-heading: #451212;
+  --page-accent: #451212;
+  --page-marker: #5a1818;
+  --page-line: rgba(69, 18, 18, 0.15);
+  --page-shadow: rgba(69, 18, 18, 0.25);
+  --page-button: #451212;
+  --page-button-text: #fff5f5;
+  background: var(--page-background);
+  color: var(--page-text);
   font-family: "Hack", "IBM Plex Mono", monospace;
   line-height: 1.6;
 }
 
+@media screen and (prefers-color-scheme: dark) {
+  body.about:has(#theme-toggle:not(:checked)) {
+    --page-background: #160505;
+    --page-text: #fff5f5;
+    --page-heading: #f0a5a5;
+    --page-accent: #f0a5a5;
+    --page-marker: #f0a5a5;
+    --page-line: rgba(240, 165, 165, 0.25);
+    --page-shadow: rgba(45, 10, 10, 0.35);
+    --page-button: #f0a5a5;
+    --page-button-text: #160505;
+  }
+}
+@media screen and (prefers-color-scheme: light) {
+  body.about:has(#theme-toggle:checked) {
+    --page-background: #160505;
+    --page-text: #fff5f5;
+    --page-heading: #f0a5a5;
+    --page-accent: #f0a5a5;
+    --page-marker: #f0a5a5;
+    --page-line: rgba(240, 165, 165, 0.25);
+    --page-shadow: rgba(45, 10, 10, 0.35);
+    --page-button: #f0a5a5;
+    --page-button-text: #160505;
+  }
+}
 .about-top {
   position: sticky;
   top: 0;
@@ -1654,6 +1705,7 @@ body.about {
   color: #5a1818;
 }
 
+.about-top__actions,
 .about-top__icons {
   display: flex;
   align-items: center;
@@ -1731,10 +1783,11 @@ body.about {
 .about-content section {
   scroll-margin-top: calc(3.5rem + 1rem);
   padding: 1.5rem 0;
-  border-bottom: 1px solid rgba(69, 18, 18, 0.15);
+  border-bottom: 1px solid var(--page-line);
 }
 
 .about-content h2 {
+  color: var(--page-heading);
   font-size: clamp(1.4rem, 2.6vw, 2rem);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -1744,7 +1797,7 @@ body.about {
 }
 
 .about-content section:target h2 {
-  border-left-color: #451212;
+  border-left-color: var(--page-accent);
 }
 
 .about-content p,
@@ -1788,7 +1841,7 @@ body.about {
 .about-item li::before,
 .about-list li::before {
   content: "* ";
-  color: #5a1818;
+  color: var(--page-marker);
 }
 
 .about-item b,
@@ -1844,8 +1897,8 @@ body.about {
   display: block;
   width: 100%;
   height: auto;
-  border: 1.5px solid #451212;
-  box-shadow: 0 0.6rem 1.4rem rgba(69, 18, 18, 0.25);
+  border: 1.5px solid var(--page-accent);
+  box-shadow: 0 0.6rem 1.4rem var(--page-shadow);
 }
 
 @media screen and (max-width: 768px) {
@@ -1913,6 +1966,7 @@ body.about {
     margin: 15mm;
   }
   body.about {
+    --page-heading: #000;
     background: #fff;
     color: #000;
     line-height: 1.45;
@@ -1929,6 +1983,7 @@ body.about {
     color: #000;
   }
   .about-top__home,
+  .about-top__actions,
   .about-top__icons,
   .about-nav {
     display: none;
@@ -1990,12 +2045,13 @@ body.about {
 .contact__photo {
   width: 10rem;
   height: 10rem;
-  border: 1.5px solid #451212;
-  box-shadow: 0 0.6rem 1.4rem rgba(69, 18, 18, 0.25);
+  border: 1.5px solid var(--page-accent);
+  box-shadow: 0 0.6rem 1.4rem var(--page-shadow);
 }
 
 .contact__name {
   margin-top: 1.5rem;
+  color: var(--page-heading);
   font-size: clamp(1.6rem, 5vw, 2.2rem);
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -2018,9 +2074,9 @@ body.about {
   width: 100%;
   margin-top: 2.25rem;
   padding: 0.9rem 1rem;
-  border: 1.5px solid #451212;
-  background: #451212;
-  color: #fff5f5;
+  border: 1.5px solid var(--page-button);
+  background: var(--page-button);
+  color: var(--page-button-text);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-decoration: none;
@@ -2049,8 +2105,8 @@ body.about {
   align-items: center;
   gap: 0.75rem;
   padding: 0.7rem 1rem;
-  border: 1.5px solid #451212;
-  color: #451212;
+  border: 1.5px solid var(--page-accent);
+  color: var(--page-text);
   text-align: left;
   text-decoration: none;
   overflow-wrap: anywhere;

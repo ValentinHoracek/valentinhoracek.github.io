@@ -14,12 +14,13 @@
 .contact__photo {
     width: 10rem;
     height: 10rem;
-    border: 1.5px solid $primary-color;
-    box-shadow: 0 0.6rem 1.4rem rgba($primary-color, 0.25);
+    border: 1.5px solid var(--page-accent);
+    box-shadow: 0 0.6rem 1.4rem var(--page-shadow);
 }
 
 .contact__name {
     margin-top: $space-lg;
+    color: var(--page-heading);
     font-size: clamp(1.6rem, 5vw, 2.2rem);
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -42,9 +43,9 @@
     width: 100%;
     margin-top: $space-lg * 1.5;
     padding: 0.9rem 1rem;
-    border: 1.5px solid $primary-color;
-    background: $primary-color;
-    color: $text-color;
+    border: 1.5px solid var(--page-button);
+    background: var(--page-button);
+    color: var(--page-button-text);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-decoration: none;
@@ -73,8 +74,8 @@
     align-items: center;
     gap: $space-sm;
     padding: 0.7rem 1rem;
-    border: 1.5px solid $primary-color;
-    color: $primary-color;
+    border: 1.5px solid var(--page-accent);
+    color: var(--page-text);
     text-align: left;
     text-decoration: none;
     overflow-wrap: anywhere;
